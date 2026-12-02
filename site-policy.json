@@ -1,0 +1,18 @@
+{
+  "role": "run",
+  "host": "wam.run",
+  "repository": "OpenRGD/wam.run",
+  "vercel_project": "wam-run",
+  "owned_routes": [
+    "/",
+    "/protocol/",
+    "/evidence/",
+    "/safety/"
+  ],
+  "peer_hosts": [
+    "worldactionmodel.org",
+    "worldactionmodels.org"
+  ],
+  "release_state": "foundation-preview",
+  "indexing": false
+}

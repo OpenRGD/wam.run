@@ -1,0 +1,20 @@
+# wam.run — WAM-001A.3 (v0.1.2)
+
+**Experimental execution.** Documentary protocols, run evidence and execution safety. This is a standalone foundation preview, not a released product or deployed service. All inherited scientific records are provisional; source and artifact license re-audit remains pending.
+
+## Build and validate
+
+Requires Node.js 22+ and Python 3.9+ (standard library). No npm dependencies, database, shared workspace or sibling checkout.
+
+```sh
+npm test
+python -m http.server 8100 --bind 127.0.0.1 --directory dist
+```
+
+`dist/` is generated locally. `site.mjs` is locally owned presentation scaffolding derived from A.2, not a shared package or synchronous release constraint. Peer links are intended HTTPS destinations, not build dependencies or a claim that the sites are active.
+
+## Git and Vercel
+
+Repository: `OpenRGD/wam.run` (proposed). Team: `equipecreative`. Project: `wam-run`. Root directory: repository root (`.`). Framework: Other. Build command: `npm run build`; output: `dist`. Preview only. CI checks the local site. All pages emit noindex; deployment headers repeat the protection. Noindex is not authentication; use deployment protection for non-public work. No custom domain binding until reviewed release. No cross-domain redirects.
+
+See `docs/ARCHITECTURE.md` for authority and contract boundaries, `docs/LICENSING.md` for publication review, and `site-policy.json` for owned routes. No physical actuation, execution endpoint, secrets or paid infrastructure.

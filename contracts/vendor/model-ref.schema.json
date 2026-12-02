@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Proposed WAM ModelRef v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["model_id", "registry_revision", "canonical_url"],
+  "properties": {
+    "model_id": {"type": "string", "pattern": "^wam:[a-z0-9]+(?:-[a-z0-9]+)*$"},
+    "registry_revision": {"type": "string", "pattern": "^(git:[a-f0-9]{40}|sha256:[a-f0-9]{64})$"},
+    "canonical_url": {"type": "string", "pattern": "^https://worldactionmodels\\.org/models/[a-z0-9]+(?:-[a-z0-9]+)*/$"}
+  }
+}

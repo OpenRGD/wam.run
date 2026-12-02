@@ -1,0 +1,8 @@
+{
+  "owner": "OpenRGD/worldactionmodels.org",
+  "source_path": "contracts/model-ref.schema.json",
+  "version": "0.1.0-draft",
+  "sha256": "ff3331def3ce595cdcb5772e0a3034df5ae4f3022ef307480522f73de348063d",
+  "provenance": "local WAM-001A.2 split baseline; no upstream git commit or released contract yet",
+  "update_policy": "manual review and explicit repin; never auto-fetch"
+}
