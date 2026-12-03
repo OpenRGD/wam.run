@@ -75,3 +75,6 @@ for f in lock['files']:
  require(hashlib.sha1(b'blob '+str(len(data)).encode('ascii')+bytes([0])+data).hexdigest()==f['git_blob'],'Vendor git blob mismatch: '+f['name'])
 subprocess.run([sys.executable,'-X','utf8',str(root/'contracts/vendor/model_ref_conformance.py')],check=True)
 print('PASS immutable owner candidate byte pins; no upstream fetch')
+
+subprocess.run([sys.executable,'-X','utf8',str(root/'scripts/run_evidence_conformance.py')],check=True)
+print('PASS synthetic-only RunEvidence v0.2 documentary binding candidate')
