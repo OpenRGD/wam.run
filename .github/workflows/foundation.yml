@@ -16,3 +16,8 @@ jobs:
           node-version: "22"
       - run: node --version && python3 --version
       - run: npm test
+
+      - name: Synthetic documentary trust boundary (local Ed25519)
+        run: |
+          openssl version
+          python3 -X utf8 scripts/documentary_trust_conformance.py
