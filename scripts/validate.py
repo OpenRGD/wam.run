@@ -63,3 +63,15 @@ require('not executable' in (dist/'index.html').read_text(),'Non-execution notic
 require('No recorded experiments yet.' in (dist/'evidence/index.html').read_text(),'Evidence must remain empty')
 require(not (root/'registry.json').exists(),'No duplicated registry')
 print(f'PASS {host}: {len(seen)} owned pages, unique canonical/title/description/body, valid internal links, 2 peer references, noindex, standalone build, role boundaries.')
+
+# Candidate profile pin and conformance; never contact owner repo during build/test.
+import subprocess
+require(re.fullmatch(r'[0-9a-f]{40}',lock['source_commit']) is not None and lock['profile']=='wam-registry-snapshot-v1' and lock['status']=='candidate_not_released','Missing candidate provenance')
+expected={'model-ref.schema.json','REGISTRY-SNAPSHOT-v1.md','registry-snapshot.schema.json','model_ref_resolver.py','model_ref_conformance.py','snapshot-fixture.json'}
+require(len(lock['files'])==len(expected) and {f['name'] for f in lock['files']}==expected,'Unexpected vendor file set')
+for f in lock['files']:
+ data=(root/'contracts/vendor'/f['name']).read_bytes()
+ require(f['source_path']=='contracts/'+f['name'] and hashlib.sha256(data).hexdigest()==f['sha256'],'Vendor SHA256 mismatch: '+f['name'])
+ require(hashlib.sha1(b'blob '+str(len(data)).encode('ascii')+b'\\0'+data).hexdigest()==f['git_blob'],'Vendor git blob mismatch: '+f['name'])
+subprocess.run([sys.executable,'-X','utf8',str(root/'contracts/vendor/model_ref_conformance.py')],check=True)
+print('PASS immutable owner candidate byte pins; no upstream fetch')
