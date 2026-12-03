@@ -25,3 +25,5 @@ jobs:
         run: python3 -X utf8 scripts/actual_export_conformance.py
       - name: Coordinated transfer budget consumer gate
         run: python3 -X utf8 scripts/resource_admission_conformance.py
+      - name: Offline synthetic mock adapter conformance
+        run: python3 -X utf8 scripts/offline_adapter_conformance.py
