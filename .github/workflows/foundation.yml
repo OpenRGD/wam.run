@@ -23,3 +23,5 @@ jobs:
           python3 -X utf8 scripts/documentary_trust_conformance.py
       - name: Synthetic actual owner export integration
         run: python3 -X utf8 scripts/actual_export_conformance.py
+      - name: Coordinated transfer budget consumer gate
+        run: python3 -X utf8 scripts/resource_admission_conformance.py
