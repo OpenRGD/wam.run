@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "contracts"))
@@ -108,6 +109,8 @@ class TrustTests(unittest.TestCase):
         self.assertEqual(receipt["eligibility"],"unknown")
         self.assertEqual(receipt["authenticity"],"not_established")
         self.assertEqual(receipt["authority"],"synthetic_policy_only")
+        self.assertEqual(receipt["policy_freshness"],"not_established")
+        self.assertEqual(receipt["evaluation_time_trust"],"not_established")
 
     def test_two_signatures_never_grant_real_authority(self):
         r=self.invoke()
@@ -115,6 +118,10 @@ class TrustTests(unittest.TestCase):
         self.assertIs(r["owner_signature_valid"],True)
         self.assertIs(r["reviewer_signature_valid"],True)
         self.assertEqual(r["provenance"],"declared_only")
+        self.assertEqual(r["owner_key_id"],self.owner["key_id"])
+        self.assertEqual(r["reviewer_key_id"],self.reviewer["key_id"])
+        self.assertEqual(r["owner_signature_digest"],sha(self.sign(self.owner,"owner")))
+        self.assertEqual(r["reviewer_signature_digest"],sha(self.sign(self.reviewer,"reviewer")))
         self.assert_no_authority(r)
         # Existing binding remains independently synthetic, even with a signed review.
         record={"schema_version":"0.2-candidate","record_class":CLASS,"run_id":"fixture-only",
@@ -131,6 +138,8 @@ class TrustTests(unittest.TestCase):
         missing=self.invoke(reviewer_statement_raw=None,reviewer_signature=None)
         self.assertEqual(missing["documentary_review"],"missing")
         self.assertIsNone(missing["reviewer_signature_valid"])
+        self.assertIsNone(missing["reviewer_key_id"])
+        self.assertIsNone(missing["reviewer_signature_digest"])
         self.assert_no_authority(missing)
         self.reviewer["decision"]="reject"
         r=self.invoke()
@@ -248,6 +257,37 @@ class TrustTests(unittest.TestCase):
         self.export["record_class"]=CLASS
         self.owner["execution_authorized"]=True
         self.denies("INVALID_SHAPE")
+
+    def test_reviewer_signature_and_revocation_fail_closed(self):
+        self.denies("SIGNATURE_INVALID",reviewer_signature=self.sign(self.reviewer,"owner"))
+        self.policy["keys"][1]["revoked"]=True
+        self.reset_policy_fixture()
+        self.denies("KEY_REVOKED")
+
+    def test_local_signature_engine_unavailable(self):
+        with patch("documentary_trust_lab.shutil.which", return_value=None):
+            self.denies("SIGNATURE_ENGINE_UNAVAILABLE")
+
+    def test_historical_policy_is_not_current_trust(self):
+        # Both views may be internally valid; offline code cannot discover the newer one.
+        old=self.invoke()
+        old_pin=self.pin_policy
+        self.policy["keys"][0]["revoked"]=True
+        self.reset_policy_fixture()
+        self.assertNotEqual(old_pin,self.pin_policy)
+        self.denies("KEY_REVOKED")
+        self.assertEqual(old["policy_freshness"],"not_established")
+        self.assertEqual(old["evaluation_time_trust"],"not_established")
+        self.assert_no_authority(old)
+
+    def test_signing_an_assertion_list_does_not_prove_membership(self):
+        self.context["artifacts"]=[{"assertion_ref":d("9"),"declared_sha256":d("8")}]
+        self.pin_context=sha(raw(self.context))
+        self.owner=self.statement("owner","owner_exporter","attest")
+        self.reviewer=self.statement("reviewer","consumer_reviewer","accept",sha(raw(self.owner)))
+        r=self.invoke()
+        self.assertEqual(r["documentary_review"],"accepted_in_fixture")
+        self.assert_no_authority(r)
 
     def test_duplicate_keys_and_invalid_claimed_time(self):
         dup=raw(self.owner)[:-1]+b',"decision":"attest"}'

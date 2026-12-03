@@ -31,3 +31,5 @@ The fixture evaluator requires independently supplied expected ModelRef, context
 ## Test-only execution
 
 Run python3 -X utf8 scripts/documentary_trust_conformance.py (OpenSSL with Ed25519 required; local temp keys generated and cleaned during tests, never committed). Foundation npm test remains unchanged; the CI adds an explicit synthetic trust step. No dependency added to site build/runtime; no network, production keys, credentials, actual exports or model workload.
+
+Receipt traceability: include exact statement and detached-signature digests, key identifiers and synthetic principal labels, with missing review fields null. Policy freshness and evaluation-time trust are explicitly not established even with two valid signatures; an offline caller can supply a historical policy and time, and the verifier cannot discover a more recent policy. Review signature failure/revocation and missing local signature engine fail closed. Signing a context containing a declared assertion is not a proof of registry membership.
