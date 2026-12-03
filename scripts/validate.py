@@ -72,6 +72,6 @@ require(len(lock['files'])==len(expected) and {f['name'] for f in lock['files']}
 for f in lock['files']:
  data=(root/'contracts/vendor'/f['name']).read_bytes()
  require(f['source_path']=='contracts/'+f['name'] and hashlib.sha256(data).hexdigest()==f['sha256'],'Vendor SHA256 mismatch: '+f['name'])
- require(hashlib.sha1(b'blob '+str(len(data)).encode('ascii')+b'\\0'+data).hexdigest()==f['git_blob'],'Vendor git blob mismatch: '+f['name'])
+ require(hashlib.sha1(b'blob '+str(len(data)).encode('ascii')+bytes([0])+data).hexdigest()==f['git_blob'],'Vendor git blob mismatch: '+f['name'])
 subprocess.run([sys.executable,'-X','utf8',str(root/'contracts/vendor/model_ref_conformance.py')],check=True)
 print('PASS immutable owner candidate byte pins; no upstream fetch')
