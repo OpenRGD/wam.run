@@ -1,0 +1,424 @@
+{
+  "milestone": "WAM-EXEC-001C.1",
+  "status": "DOCUMENTARY_ACCEPTANCE_OF_BOUNDED_SYNTHETIC_B1_ONLY",
+  "execution_base": "fb0d5dc46c1e794eabe6b329959348219423de20",
+  "original_vector_blob": "ea8a0ddbc2e691280aaa7db806f6fe55ff9f1cc7",
+  "regia_b1_commit": "9897faee21e8a7b54a09b4b1b003e27b08a644e7",
+  "regia_ci": 47353110432,
+  "regia_job": 145110451238,
+  "regia_observed_b2_head": "db514194cb9f76a21d3b996980b424b944fd87ab",
+  "classification_scope": "Immutable B.1 acceptance only; B.2 advancing separately, no acceptance asserted here.",
+  "meaning": {
+    "OBSERVED": "Specific vector has bounded lab evidence or exact structural review where applicable, not release.",
+    "PARTIAL": "Only some clauses evidenced.",
+    "BASELINE_ONLY": "Historical suite only, not pending lifecycle.",
+    "NOT_RUN": "Dedicated vector not run.",
+    "DEFERRED": "Later central lab.",
+    "RELEASE_BLOCKED": "Release gate unresolved."
+  },
+  "counts": {
+    "PARTIAL": 16,
+    "OBSERVED": 3,
+    "DEFERRED": 13,
+    "BASELINE_ONLY": 3,
+    "NOT_RUN": 1,
+    "RELEASE_BLOCKED": 2
+  },
+  "evidence": {
+    "atomic": "B.1 transaction fault points and rollback",
+    "client": "B.1 independent client kill precommit/postcommit before application acknowledgement",
+    "readback": "B.1 actual exact committed readback and fresh recovery",
+    "history": "B.1 role denial, immutability, selected historical receipts and zero new receipts",
+    "variants": "B.1 concurrent submit, exact retry, variants and cap",
+    "time": "B.1 selected time and isolation denial",
+    "scope": "B.1 wrong synthetic scope denial",
+    "collision": "B.1 artificial payload collision rollback",
+    "missing": "B.1 absent original no reinsert rollback",
+    "admission": "B.1 resource/independent selection denial",
+    "cap": "B.1 actual nested package exact cap/+1",
+    "quota": "B.1 opaque byte-layer quota race/count",
+    "old_budget": "Prior pinned budget and v4 limits",
+    "old_v3": "Historical v3 worker probes",
+    "old_v4": "Historical inline v4 suite",
+    "old_history": "54 v1-v4 replays before new stage",
+    "old_cohabitation": "Prior integrated cohabitation before extension",
+    "pins": "17 groups/40 exact copies checked",
+    "owner_tree": "Owner document-only diff and static build review",
+    "owner_ci": "Existing local regression; final new CI reported separately",
+    "none": "No direct execution evidence"
+  },
+  "vectors": [
+    {
+      "id": "P01-A",
+      "status": "PARTIAL",
+      "evidence": [
+        "atomic",
+        "client"
+      ],
+      "observation": "Four write fault points and real precommit client kill; rollback checked. Not termination at every intermediate write or server/power loss.",
+      "residual": "Preserve atomic lab baseline; remaining interruption/restore scope central."
+    },
+    {
+      "id": "P01-B",
+      "status": "PARTIAL",
+      "evidence": [
+        "readback",
+        "history"
+      ],
+      "observation": "Committed readback, no semantic work/receipt. No claim/launch path yet.",
+      "residual": "B.2: require actual committed readback before worker launch; deny bypass."
+    },
+    {
+      "id": "P02-A",
+      "status": "OBSERVED",
+      "evidence": [
+        "client",
+        "readback"
+      ],
+      "observation": "Commit then lost application acknowledgement; fresh process recovered original commitments before resubmission; exact retry returned same intake with unchanged counts/charge.",
+      "residual": "Preserve tested fixture; real authenticated lost-ack access P16."
+    },
+    {
+      "id": "P02-B",
+      "status": "PARTIAL",
+      "evidence": [
+        "variants",
+        "time",
+        "scope"
+      ],
+      "observation": "Different package/time variants and scope denial separately; not changed retry immediately after lost acknowledgement with paired non-disclosure.",
+      "residual": "B.2: reconcile only exact identity under current permitted access."
+    },
+    {
+      "id": "P03-A",
+      "status": "PARTIAL",
+      "evidence": [
+        "variants",
+        "time",
+        "scope"
+      ],
+      "observation": "Same envelope/different package or time, different envelope, scope denial and variant cap. Not full equal-record/equal-run across independent scopes matrix.",
+      "residual": "B.2: exact scope/route/intake binding, no implicit conflict winner."
+    },
+    {
+      "id": "P03-B",
+      "status": "PARTIAL",
+      "evidence": [
+        "collision"
+      ],
+      "observation": "Artificial payload equality/collision refusal in rollback; envelope comparison exists, forced envelope-collision test not run.",
+      "residual": "Central targeted envelope/header collision negatives."
+    },
+    {
+      "id": "P03-C",
+      "status": "DEFERRED",
+      "evidence": [
+        "none"
+      ],
+      "observation": "No purge lifecycle.",
+      "residual": "B.3: deny resurrection."
+    },
+    {
+      "id": "P04-A",
+      "status": "OBSERVED",
+      "evidence": [
+        "readback",
+        "client"
+      ],
+      "observation": "Three committed packages, actual exact byte comparison at admission and fresh-process recovered role/selection/package commitments; no resubmission.",
+      "residual": "Preserve this synthetic readback, not authenticated custody or arbitrary runtime archival."
+    },
+    {
+      "id": "P04-B",
+      "status": "PARTIAL",
+      "evidence": [
+        "missing",
+        "admission",
+        "variants"
+      ],
+      "observation": "Missing whole payload denied; fresh bad digest/depth rejected; alternate trace bytes may be admitted as a distinct opaque variant. No exhaustive corruption of recovered roles/header/envelope with recomputed hashes.",
+      "residual": "B.2: stored-object substitution matrix with fixed trusted commitments; distinguish new variant from corruption."
+    },
+    {
+      "id": "P04-C",
+      "status": "PARTIAL",
+      "evidence": [
+        "missing"
+      ],
+      "observation": "Absent payload cannot be reinserted on retry; no explicit regenerated-identical trace offered.",
+      "residual": "B.2: even equal regenerated bytes do not establish original availability."
+    },
+    {
+      "id": "P05-A",
+      "status": "PARTIAL",
+      "evidence": [
+        "cap",
+        "admission",
+        "old_budget"
+      ],
+      "observation": "Actual full nested package 196608 B/+1, bad digest and excessive depth; previous v4 budgets unchanged. Not all new worker/ref dereference/result/IPC boundaries.",
+      "residual": "B.2: small reference with oversized target; all original decoded/serialized budgets."
+    },
+    {
+      "id": "P05-B",
+      "status": "PARTIAL",
+      "evidence": [
+        "quota",
+        "atomic"
+      ],
+      "observation": "Concurrent opaque SQL-byte-layer quota race, one winner, count/variant caps and rollback separately. No full worker/result lifecycle.",
+      "residual": "B.2/B.3: active work/result/event reservation and atomic release; logical not physical bytes."
+    },
+    {
+      "id": "P06-A",
+      "status": "DEFERRED",
+      "evidence": [
+        "none"
+      ],
+      "observation": "Concurrent submit is not concurrent claim.",
+      "residual": "B.2: actual concurrent claim, current generation, short transactions."
+    },
+    {
+      "id": "P06-B",
+      "status": "DEFERRED",
+      "evidence": [
+        "none"
+      ],
+      "observation": "No lease/fence/finalize.",
+      "residual": "B.2: expiry equality even without replacement and stale equal result."
+    },
+    {
+      "id": "P06-C",
+      "status": "DEFERRED",
+      "evidence": [
+        "none"
+      ],
+      "observation": "No mutable grant generations.",
+      "residual": "B.2/B.3: epoch change/restore cannot revive old claim; real auth P16."
+    },
+    {
+      "id": "P07-A",
+      "status": "PARTIAL",
+      "evidence": [
+        "client",
+        "readback"
+      ],
+      "observation": "Fresh recovery after client interruption, not worker terminated after claim.",
+      "residual": "B.2: kill actual worker after claim; fresh permitted reclaim."
+    },
+    {
+      "id": "P07-B",
+      "status": "DEFERRED",
+      "evidence": [
+        "none"
+      ],
+      "observation": "No computation or finalize.",
+      "residual": "B.2: interruption after compute before commit; no partial receipt/link."
+    },
+    {
+      "id": "P07-C",
+      "status": "PARTIAL",
+      "evidence": [
+        "missing",
+        "readback"
+      ],
+      "observation": "Missing original denial and current manifest checks; no isolated unavailable/restored exact runtime test or exhaustion.",
+      "residual": "B.2: exact authorized runtime availability, no latest fallback; bounded operational state."
+    },
+    {
+      "id": "P08-A",
+      "status": "DEFERRED",
+      "evidence": [
+        "none"
+      ],
+      "observation": "No receipt/link/finalized event transaction.",
+      "residual": "B.2: independent faults at each finalize boundary, reservation consistency."
+    },
+    {
+      "id": "P08-B",
+      "status": "DEFERRED",
+      "evidence": [
+        "none"
+      ],
+      "observation": "Lost intake acknowledgement is not lost finalize acknowledgement.",
+      "residual": "B.2: reconcile already committed exact receipt/link after expiry under current access, no second finalize."
+    },
+    {
+      "id": "P08-C",
+      "status": "DEFERRED",
+      "evidence": [
+        "none"
+      ],
+      "observation": "No fenced finalization; old forged receipt test not new finalize.",
+      "residual": "B.2: wrong intake/generation, altered result and caller digest-valid forgery; real identity P16."
+    },
+    {
+      "id": "P09-A",
+      "status": "BASELINE_ONLY",
+      "evidence": [
+        "old_v4"
+      ],
+      "observation": "Old inline v4 scripted outcomes and missing/rejected review.",
+      "residual": "B.2: preserve exact v4 disposition/reason, outcome and review."
+    },
+    {
+      "id": "P09-B",
+      "status": "BASELINE_ONLY",
+      "evidence": [
+        "old_v3",
+        "old_v4"
+      ],
+      "observation": "Prior supervisor fault probes and real inline timeout/no receipt; no new pending worker.",
+      "residual": "B.2: real worker failure leaves governed originals, bounded retry, no semantic receipt."
+    },
+    {
+      "id": "P09-C",
+      "status": "BASELINE_ONLY",
+      "evidence": [
+        "old_v4"
+      ],
+      "observation": "Prior re-encoding/re-sign rejection; pending stage preflight only.",
+      "residual": "B.2: semantic rejection of structurally admitted variant distinct from preflight/recovery denial."
+    },
+    {
+      "id": "P10-A",
+      "status": "DEFERRED",
+      "evidence": [
+        "none"
+      ],
+      "observation": "Reference-only receipt not implemented in B.1.",
+      "residual": "B.2: hash entire unchanged v4 result, consistent classification/link, read-only recomputation."
+    },
+    {
+      "id": "P10-B",
+      "status": "DEFERRED",
+      "evidence": [
+        "none"
+      ],
+      "observation": "No new reference dispatch.",
+      "residual": "B.2: wrong scope/intake/length/verifier, unknown profile and digest-valid substituted reference."
+    },
+    {
+      "id": "P10-C",
+      "status": "PARTIAL",
+      "evidence": [
+        "old_history",
+        "history"
+      ],
+      "observation": "54 prior full replays before new pending stage; selected historical receipts re-read/replayed afterward. New reference replay not tested.",
+      "residual": "B.2: preserve all 54 old results and new exact read-only reference replay; wrong-version/oversize controls."
+    },
+    {
+      "id": "P11-A",
+      "status": "PARTIAL",
+      "evidence": [
+        "admission",
+        "time",
+        "old_v4"
+      ],
+      "observation": "Independent stimulus mismatch denied before storage; distinct legitimate time variant; prior re-sign negative. No coordinated hostile recovery rewrite.",
+      "residual": "B.2: seal independent original selection before intake; deny reselected package even if re-signed."
+    },
+    {
+      "id": "P11-B",
+      "status": "PARTIAL",
+      "evidence": [
+        "readback",
+        "scope"
+      ],
+      "observation": "Provisional recorded selection extracted and independently retained commitment compared before full preflight/return. Valid recovery and wrong scope tested; no hostile stored selection/header/payload swap.",
+      "residual": "B.2: mutate stored selection and coordinated alternate package/record/role bindings while independent seal stays fixed; deny before trusted handoff/worker."
+    },
+    {
+      "id": "P11-C",
+      "status": "NOT_RUN",
+      "evidence": [
+        "readback",
+        "old_v4"
+      ],
+      "observation": "Current full verifier manifest checked; forced consumer and private runtime drift on recovered pending intake not run.",
+      "residual": "B.2: independent manifest/runtime mismatch and unavailable engine; restore exact permitted revision only."
+    },
+    {
+      "id": "P12-A",
+      "status": "PARTIAL",
+      "evidence": [
+        "scope",
+        "history"
+      ],
+      "observation": "Wrong synthetic scope and ordinary role denied; generic absent-or-unavailable in implementation. Existing/nonexistent paired probes and authenticated mapping incomplete.",
+      "residual": "B.2/B.3: non-disclosing paired denial; real grants P16."
+    },
+    {
+      "id": "P12-B",
+      "status": "DEFERRED",
+      "evidence": [
+        "none"
+      ],
+      "observation": "No current grant generation/expiry/revocation lifecycle.",
+      "residual": "B.2/B.3: recheck use time and fence stale output; cancellation cannot recall delivered bytes."
+    },
+    {
+      "id": "P13-A",
+      "status": "DEFERRED",
+      "evidence": [
+        "none"
+      ],
+      "observation": "No hold/purge/lease race.",
+      "residual": "B.3: hold/fence ordering and no late result."
+    },
+    {
+      "id": "P13-B",
+      "status": "DEFERRED",
+      "evidence": [
+        "missing"
+      ],
+      "observation": "Aborted absent-payload probe is not authorized purge.",
+      "residual": "B.3: governed removal, no resurrection, no false replayability."
+    },
+    {
+      "id": "P14-A",
+      "status": "RELEASE_BLOCKED",
+      "evidence": [
+        "none"
+      ],
+      "observation": "No all-copy lifecycle, restore/erasure qualification; earlier invented synthetic diagnostics remain.",
+      "residual": "Separate release review of raw/derived copies, WAL, backup, logs, restore before access."
+    },
+    {
+      "id": "P15-A",
+      "status": "PARTIAL",
+      "evidence": [
+        "old_cohabitation",
+        "history",
+        "pins"
+      ],
+      "observation": "Prior cohabitation before new extension; execution-only changes/no cross-owner FK in reviewed diff, denied app roles, pins unchanged. No comprehensive after-extension production isolation/disclosure.",
+      "residual": "Central cohabitation after extension; do not require historical total table count."
+    },
+    {
+      "id": "P15-B",
+      "status": "OBSERVED",
+      "evidence": [
+        "owner_tree",
+        "owner_ci"
+      ],
+      "observation": "Document-only delta; unchanged explicit static build and existing site boundary regression (prior and current CI subject to exact head).",
+      "residual": "No new executable/public evidence output."
+    },
+    {
+      "id": "P16-A",
+      "status": "RELEASE_BLOCKED",
+      "evidence": [
+        "none"
+      ],
+      "observation": "Synthetic scopes/roles, no authenticated workload, real rights, large-artifact custody or actual use qualification.",
+      "residual": "Separate authority and qualified immutable object lifecycle; no real acquisition or inference."
+    }
+  ],
+  "new_pending_tests_run_by_consumer": 0,
+  "regia_b1_test_methods": 12,
+  "historical_replays": 54,
+  "semantic_receipts_created_in_b1": 0,
+  "release_authorized": false
+}
