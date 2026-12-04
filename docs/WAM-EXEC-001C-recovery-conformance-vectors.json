@@ -1,0 +1,478 @@
+{
+  "milestone": "WAM-EXEC-001C",
+  "status": "DESIGN_ONLY_NOT_EXECUTED",
+  "description": "Consumer review vectors supplement the regia P01–P16 plan; not an API schema, a test runner, a new receipt profile or a replacement for the central acceptance plan.",
+  "baseline": {
+    "execution_commit": "376f10639cab86d2c080573757000715d6eb7a4b",
+    "checkpoint": "WAM-SYNC-02",
+    "public_handoff": "https://github.com/OpenRGD/wam.run/pull/4#issuecomment-7413720307",
+    "historical_replay_count": {
+      "v1": 17,
+      "v2": 18,
+      "v3": 5,
+      "v4": 14
+    },
+    "historical_total": 54,
+    "source_pins": {
+      "lab/offline_adapter/mock_adapter.py": "8bd102a5c0c5c932bbcc53b35d6821ad4b1ad279",
+      "lab/offline_adapter/protocol-fixture.json": "ded6c3bbe54e7073acf83b5f932cad5a76fcfdca",
+      "lab/offline_adapter/conformance.py": "37b7642e2e757e835eb23b48c488c299664be0e7",
+      "lab/offline_adapter/attachment_package.py": "e97a33673a675223014b28664e60dceac71af0c5",
+      "contracts/resource_admission.py": "06d6e46a0a2e37a75b299e611f7831196d7050f4",
+      "contracts/vendor/transfer-budget/transfer_budget.py": "bb3aff94cda457bf23897defd94a13c4303536d7"
+    }
+  },
+  "fixture_constraints": {
+    "source": "Reuse the existing invented EXEC-001A/B.2 public fixture and existing v4 laboratory selection; regia supplies private isolated harness inputs, never public copies of private records.",
+    "independent_selection": "Expected exact canonical v3 bytes, route/scope, run, adapter/protocol/stimulus pins, consumer manifest, v4 verifier revision and original policy/time selected independently before intake.",
+    "arithmetic_control": {
+      "scenario": "complete",
+      "seed": 13,
+      "values": [
+        2,
+        -3,
+        4,
+        1
+      ],
+      "checksum": 25,
+      "steps": 4
+    },
+    "unknown_control": {
+      "scenario": "unknown",
+      "steps": null,
+      "checksum": null
+    },
+    "attachment_roles": [
+      "protocol",
+      "stimulus",
+      "trace"
+    ],
+    "all_real_authority": false
+  },
+  "notes": [
+    "Stage labels are proposed consumer allocations of central gates, not implementation authorization or completion. Dependencies express necessary preconditions; staged checks can cover only their listed portions.",
+    "Use actual separate processes/connections and committed state observations for transactional vectors; local exception mocks are not sufficient. No new supervisor, verifier, queue, SQL or dispatch implemented here.",
+    "Current scope permission, original selected historical policy/time, byte availability, claim state, semantic outcome and documentary review are distinct.",
+    "No vectors P01–P16 were run by this review; existing 99 Python methods and 54 private receipt regressions are prior baseline evidence only."
+  ],
+  "gates": [
+    {
+      "id": "P01",
+      "stage": "B.1",
+      "title": "Atomic admission",
+      "dependencies": [],
+      "status": "NOT_RUN",
+      "vectors": [
+        {
+          "id": "P01-A",
+          "setup": "Before any new input retention, before all material is linked, and immediately before commit, terminate the submitting process; inspect using a new independent connection.",
+          "expectation": "No new intake variant, partial logical custody, receipt or leaked reservation; no work started. A pre-existing historical envelope is preserved.",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "P01-B",
+          "setup": "Allow commit of one authorized bounded variant; deny worker launch until a separate read verifies all committed material.",
+          "expectation": "Acknowledgement and eligibility to claim refer to the committed identity only; no semantic receipt; actual readback required.",
+          "status": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "stage": "B.1",
+      "title": "Ambiguous intake acknowledgement",
+      "dependencies": [
+        "P01"
+      ],
+      "status": "NOT_RUN",
+      "vectors": [
+        {
+          "id": "P02-A",
+          "setup": "Terminate the client after the commit is durable but before its acknowledgement. Restart with the exact same externally selected synthetic request.",
+          "expectation": "Recover the same intake/envelope identity, verify exact original bytes and selection; one payload and one retained-byte reservation.",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "P02-B",
+          "setup": "After ambiguous acknowledgement, retry with one altered attachment or independently different evaluation time; also test current access denied.",
+          "expectation": "Never report exact retry; distinct bounded variant or explicit denial, and no existence/identity disclosure to unauthorized caller.",
+          "status": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "stage": "B.1",
+      "title": "Scoped identity and collision",
+      "dependencies": [
+        "P01"
+      ],
+      "status": "NOT_RUN",
+      "vectors": [
+        {
+          "id": "P03-A",
+          "setup": "Use the same run_id and identical record in two independently selected synthetic attempts or scopes; submit a second package under the first route with changed policy/time or bytes.",
+          "expectation": "Actual scope/route/intake/envelope identity remains distinct; conflict preserved or explicit bounded denial. No digest-only lookup or automatic winner.",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "P03-B",
+          "setup": "In a test-only equality oracle force equal commitment labels for unequal bounded bytes; include both envelope and full package comparisons.",
+          "expectation": "Fail closed on unequal bytes despite equal digest; no merge/overwrite or second reservation for a true exact retry. Never weaken the real hash implementation.",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "P03-C",
+          "setup": "Retry a purged identity after the later purge gate, including same bytes and newly valid claim context.",
+          "expectation": "No resurrection; defer lifecycle assertion to B.3. Preserve only authorized historical metadata.",
+          "status": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "stage": "B.1",
+      "title": "Original readback",
+      "dependencies": [
+        "P01",
+        "P03",
+        "P11"
+      ],
+      "status": "NOT_RUN",
+      "vectors": [
+        {
+          "id": "P04-A",
+          "setup": "Recover a committed invented package and all ten original envelope slots in a new process; obtain the expected scope and selection from the separately sealed trusted intake context.",
+          "expectation": "Verify actual ID/route, lengths, exact original commitments, original v3 bytes and all three role bytes before dispatch. Do not use the submitting process's in-memory copy.",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "P04-B",
+          "setup": "Independently remove, empty, mutate, re-encode or swap each recovered role; supply a valid digest for the modified bytes; include a wrong-envelope reference.",
+          "expectation": "Unavailable or integrity/role denial before execution. Original missing and empty are distinct. No regenerated substitute and no semantic receipt for corrupted/unavailable custody.",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "P04-C",
+          "setup": "Recover an exact signed record with the correct trace digest but omit the original trace; recompute an equal trace from the mock in a test oracle.",
+          "expectation": "A separate recomputation does not establish original availability. No replay/readback claim or replacement of retained originals.",
+          "status": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "P05",
+      "stage": "B.1",
+      "title": "Bounds and reservation",
+      "dependencies": [
+        "P01"
+      ],
+      "status": "NOT_RUN",
+      "vectors": [
+        {
+          "id": "P05-A",
+          "setup": "Exercise exact existing limits and +1 for complete canonical package, envelope, result/IPC and lexical aggregate; include decoded disclosure and all roles, invalid hex, malformed and oversized input.",
+          "expectation": "Use the same pinned limits; bound before relevant parse/decode/hash/worker/retention. A size-valid input can still fail semantic conformance. No second allowance.",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "P05-B",
+          "setup": "Race two individually admissible variants whose combined reservations exceed the finite synthetic quota, then abort one transaction.",
+          "expectation": "Atomic reservation/denial and idempotent release; do not create an unbounded queue or count reserved capacity as persisted bytes. Actual numeric quota remains regia's test choice.",
+          "status": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "P06",
+      "stage": "B.2",
+      "title": "Claim and monotonic fencing",
+      "dependencies": [
+        "P01",
+        "P04",
+        "P05"
+      ],
+      "status": "NOT_RUN",
+      "vectors": [
+        {
+          "id": "P06-A",
+          "setup": "Two independently connected workers claim the same intake at a barrier. Release the winning claim only after the short transaction completes.",
+          "expectation": "At most one current generation; no transaction held during supervised work. No concurrent double finalization.",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "P06-B",
+          "setup": "Let claim generation g expire without a successor, then return an otherwise valid exact v4 result from g; repeat at lease equality and with a successor g+1.",
+          "expectation": "Expired generation denied even without successor; equality is expired; superseded worker denied even if result bytes equal g+1. No semantic failure substituted.",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "P06-C",
+          "setup": "Change current grant generation during work and restore equivalent permissions before completion.",
+          "expectation": "Old claim remains fenced; authority must be current at finalize, not inferred from same scope, past permission or correct digest. Synthetic check only; real auth deferred.",
+          "status": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "P07",
+      "stage": "B.2",
+      "title": "Crash and restart",
+      "dependencies": [
+        "P01",
+        "P02",
+        "P04",
+        "P06"
+      ],
+      "status": "NOT_RUN",
+      "vectors": [
+        {
+          "id": "P07-A",
+          "setup": "Terminate a fresh worker after committed original custody and claim, before any result; reclaim after expiry within the fixture policy.",
+          "expectation": "New process recovers the original selected bytes/runtime context without a caller resubmitting or regenerating attachments. Fresh fence; no fabricated receipt.",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "P07-B",
+          "setup": "Terminate after valid result is computed but before finalization commits; recover without the prior worker's output memory.",
+          "expectation": "No committed receipt/link/finalized event. Recompute with the same exact v4 evaluator and original inputs under a new permitted claim; previous generation cannot finalize.",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "P07-C",
+          "setup": "Recover a pending item when its exact trusted runtime or original is unavailable, then later restore only the original authorized runtime.",
+          "expectation": "Explicit unavailable/operational pending or bounded exhaustion. No latest fallback, automatic repin or synthetic failed outcome. Resume only if the same selected prerequisites become available.",
+          "status": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "P08",
+      "stage": "B.2",
+      "title": "Finalize and ambiguous commit",
+      "dependencies": [
+        "P03",
+        "P04",
+        "P06",
+        "P07",
+        "P10"
+      ],
+      "status": "NOT_RUN",
+      "vectors": [
+        {
+          "id": "P08-A",
+          "setup": "Fault before the atomic finalize commit at receipt/link/event/reservation boundaries; inspect through an independent connection.",
+          "expectation": "All new finalization effects absent together; retained original remains governed pending. No orphan semantic receipt or active reservation leak.",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "P08-B",
+          "setup": "Commit finalization, lose the acknowledgement, then retry after the original lease expired.",
+          "expectation": "Under current authorized read access, reconcile the already committed exact receipt/link and generation, without a new claim/finalize or duplicate event. If access denied, do not disclose the prior result.",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "P08-C",
+          "setup": "Submit a correct result from the wrong intake or generation, a mismatched declared reason, or a caller-authored digest-valid output; include same bytes with wrong selected policy.",
+          "expectation": "Reject commit based on actual scoped identity, claim and existing verifier-result binding; digest alone does not authenticate worker. A conflicting retry never overwrites a finalized result.",
+          "status": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "P09",
+      "stage": "B.2",
+      "title": "Operational vs semantic result",
+      "dependencies": [
+        "P04",
+        "P06"
+      ],
+      "status": "NOT_RUN",
+      "vectors": [
+        {
+          "id": "P09-A",
+          "setup": "Reuse the existing mock's scripted timeout and unknown outcome, and independently exercise missing and negative review.",
+          "expectation": "Retain exact existing v4 disposition/reason and semantic outcome; unknown remains null, review separate. A scripted timeout is not a measured worker timeout.",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "P09-B",
+          "setup": "Use existing supervisor to cause actual wall/CPU/AS/file failure or unavailable signature engine; include invalid/oversized worker output.",
+          "expectation": "No semantic receipt or invented outcome; bounded operational event only if authorized. Original pending material stays retained subject to policy; retry/exhaustion is work status.",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "P09-C",
+          "setup": "Submit validly bound package with modified trace and independently valid re-signing that fails the existing mock mapping; contrast a broken package that fails preflight.",
+          "expectation": "Existing v4 semantic rejection is preserved exactly if evaluator returns it; preflight denial/worker integrity failure has no manufactured semantic receipt.",
+          "status": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "P10",
+      "stage": "B.2",
+      "title": "Reference-only receipt and historical replay",
+      "dependencies": [
+        "P04",
+        "P07",
+        "P11"
+      ],
+      "status": "NOT_RUN",
+      "vectors": [
+        {
+          "id": "P10-A",
+          "setup": "Compute v4 result twice on identical original bytes and selections; commit the digest of the exact result bytes in the future reviewed reference receipt. Mutate one byte or change reason/classification in a test receipt.",
+          "expectation": "Read-only replay recomputes exact v4 result and checks digest and consistency with reference receipt fields and existing receipt commitment. No semantic-only normalization or nested full payload/result.",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "P10-B",
+          "setup": "Use a correct computation digest from another scoped intake/envelope, wrong package length, wrong selected verifier or unknown future profile.",
+          "expectation": "Reject reference substitution or dispatch; correct computation alone cannot identify the retained intake or authorize replay.",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "P10-C",
+          "setup": "Re-run 17 v1, 18 v2, 5 v3 and 14 v4 historical receipts on exact prior dispatch; include wrong-verifier and oversized negative cases; replay the future reference without read-write fallback.",
+          "expectation": "54 historical regressions unchanged; no migration/conversion, no new receipt/event/custody mutation in read-only replay. Reference profile not implemented by consumer.",
+          "status": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "P11",
+      "stage": "B.1 / B.2",
+      "title": "Independent selected-input recovery",
+      "dependencies": [],
+      "status": "NOT_RUN",
+      "vectors": [
+        {
+          "id": "P11-A",
+          "setup": "Select the exact v3 input bytes, expected scope/selection, consumer manifest and v4 verifier before receiving the package; alter nested policy, evaluation time, run or stimulus plus all submitted commitments and signatures.",
+          "expectation": "Deny comparison to separately sealed expectations. A fully self-consistent package is not its own trusted selection; changed legitimate selection requires separate authorized variant.",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "P11-B",
+          "setup": "After recovery swap only the selection authority's sealed commitment or read a payload from another envelope; attempt to derive expected_v3_raw or expected_selection from those bytes without independent check.",
+          "expectation": "Fail before recorded-input recovery or worker call; only already admitted, independently matched bytes may be used for recovery. No fallback to current policy/manifest.",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "P11-C",
+          "setup": "Swap the local package/adapter/protocol source pin, or private v4 worker/runtime fingerprint while the package's own manifest remains unchanged.",
+          "expectation": "Reject incompatible verifier; consumer manifest and full private v4 verifier revision are not interchangeable. No uploaded executable or automatic repin.",
+          "status": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "P12",
+      "stage": "B.1 / B.2 / B.3",
+      "title": "Scope and grant enforcement (lab)",
+      "dependencies": [
+        "P03",
+        "P06"
+      ],
+      "status": "NOT_RUN",
+      "vectors": [
+        {
+          "id": "P12-A",
+          "setup": "From a denied synthetic scope or ordinary application role, probe an existing and a nonexistent intake, variant, digest or receipt.",
+          "expectation": "Both denied without revealing existence, bytes, variant count or outcome. No new public access path.",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "P12-B",
+          "setup": "Revoke or expire synthetic access between selection, claim, read and finalize; include already delivered worker bytes.",
+          "expectation": "Deny subsequent access/finalize; best-effort cancellation is not recall of delivered bytes. Real authenticated authority remains P16.",
+          "status": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "P13",
+      "stage": "B.3",
+      "title": "Hold/purge and replay race",
+      "dependencies": [
+        "P01",
+        "P06",
+        "P08",
+        "P12"
+      ],
+      "status": "NOT_RUN",
+      "vectors": [
+        {
+          "id": "P13-A",
+          "setup": "Race a synthetic authorized purge/hold transition against a current claim/read/finalize, including late valid output.",
+          "expectation": "Fence before purge, hold prevents unauthorized purge; no new result after the fence. Payload absence distinct from authorized purge.",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "P13-B",
+          "setup": "After permitted synthetic purge, attempt exact retry/replay and direct deletion as ordinary role.",
+          "expectation": "No resurrection, no false replayability, role denied; prior allowed metadata immutable. This does not erase historical raw envelopes/receipts or backups.",
+          "status": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "P14",
+      "stage": "Release",
+      "title": "Retention, restoration and erasure",
+      "dependencies": [
+        "P13"
+      ],
+      "status": "NOT_RUN",
+      "vectors": [
+        {
+          "id": "P14-A",
+          "setup": "Propose independently governed inventory and restore/erasure exercise covering all raw/derived copies, backups, logs, staging, caches and references, including legacy formats.",
+          "expectation": "No release until lawful retention, hold, erasure and reapplication of revocation/purge before access are demonstrated. No claim from removing one payload row.",
+          "status": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "P15",
+      "stage": "B.1 / B.2 / B.3",
+      "title": "Owner isolation and public boundary",
+      "dependencies": [],
+      "status": "NOT_RUN",
+      "vectors": [
+        {
+          "id": "P15-A",
+          "setup": "Compare exact prior owner pins, prior 27-table cohabitation and historical content after the central lab; inspect grants, sibling schemas, site build and CI outputs.",
+          "expectation": "No sibling mutation, cross-owner FK, real or private evidence publication, public API access, or network/object dependency. Additional candidate custody objects only by regia; no claim that total relation count stays 27.",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "P15-B",
+          "setup": "Check that public consumer design/vector files introduce no executable intake/worker or shared schema and remain excluded from delivered site artifacts.",
+          "expectation": "No new public output or alternative verification engine.",
+          "status": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "P16",
+      "stage": "Release",
+      "title": "Authenticated authority and large-artifact separation",
+      "dependencies": [
+        "P12",
+        "P14",
+        "P15"
+      ],
+      "status": "NOT_RUN",
+      "vectors": [
+        {
+          "id": "P16-A",
+          "setup": "Require separately authorized service/worker identities, scope and use-time grant generation enforcement, independent source rights, and governed large-object version/readback lifecycle before real use.",
+          "expectation": "Release blocked until separately demonstrated. A lease, hash, signature fixture or synthetic replay cannot grant real authority. No acquisition or loading of actual models/datasets.",
+          "status": "NOT_RUN"
+        }
+      ]
+    }
+  ]
+}

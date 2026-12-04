@@ -1,0 +1,16 @@
+{
+  "profile": "wam-registry-snapshot-v1",
+  "registry_revision": "sha256:c1de0bbe7b9488954b6ea39f6395a5d5d9fec990e34bde35465001be334d57f8",
+  "members": [
+    {
+      "model_id": "wam:fixture-alpha",
+      "revision": 1,
+      "revision_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "model_id": "wam:fixture-beta",
+      "revision": 2,
+      "revision_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  ]
+}
