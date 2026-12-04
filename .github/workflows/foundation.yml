@@ -27,3 +27,5 @@ jobs:
         run: python3 -X utf8 scripts/resource_admission_conformance.py
       - name: Offline synthetic mock adapter conformance
         run: python3 -X utf8 scripts/offline_adapter_conformance.py
+      - name: Bounded local evidence attachment package conformance
+        run: python3 -X utf8 scripts/attachment_package_conformance.py
