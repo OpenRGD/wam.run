@@ -80,3 +80,50 @@ test("existing public build remains exactly four HTML routes and no prototype",(
   assert.deepEqual(html,["evidence/index.html","index.html","protocol/index.html","safety/index.html"]);
   for(const path of html)assert.ok(!readFileSync(dist+"/"+path,"utf8").includes("Research Node Console"));
 });
+
+test("F.2 documentary evidence is visibly separate from unavailable live readiness",()=>{
+  const html=render(projection());
+  assert.match(html,/Authorized fixture nodes/);
+  assert.match(html,/F\.2 survivor restore — synthetic evidence/);
+  assert.match(html,/<dt>F\.2 methods<\/dt><dd>20\/20<\/dd>/);
+  assert.match(html,/<dt>Cumulative object methods<\/dt><dd>96\/96<\/dd>/);
+  assert.match(html,/<dt>Actual node count<\/dt><dd>Unknown — no authorized source<\/dd>/);
+  assert.match(html,/<dt>Actual attempt count<\/dt><dd>Unknown — no authorized source<\/dd>/);
+  assert.match(html,/<dt>Provider qualification<\/dt><dd>Full F\/G NOT_RUN<\/dd>/);
+  assert.match(html,/not a verified empty fleet/);
+});
+test("stale, unknown, conflicting or withdrawn fixture observations cannot establish current readiness",()=>{
+  for(const variant of [
+    n=>{n.observation.receivedAt=fixture.asOf-DEMO_FRESHNESS_MS},
+    n=>{n.observation=null},
+    n=>{n.observation.incarnation="fixture:old-incarnation"},
+    n=>{n.enrollment="suspended"},
+    n=>{n.enrollment="retired"},
+    n=>{n.enrollment="quarantined"}
+  ]){
+    const x=input(),n=x.nodes[0];variant(n);
+    n.qualification="fixture-probe";
+    n.restoreReady=true;n.currentAuthority=true;n.authenticated=true;n.dispatchEligible=true;
+    const v=projectFixture(x),p=v.nodes[0],html=render(v);
+    assert.equal(p.authenticated,false);assert.equal(p.executionAuthorized,false);
+    assert.equal(p.dispatchEligible,false);assert.equal(v.counts.authorized,0);
+    assert.ok(!Object.hasOwn(p,"restoreReady")&&!Object.hasOwn(p,"currentAuthority"));
+    assert.match(html,/<dt>Current node authority<\/dt><dd>Not established<\/dd>/);
+    assert.match(html,/<dt>Dispatch readiness<\/dt><dd>Blocked<\/dd>/);
+    assert.equal((html.match(/<td class='warning'>Blocked<\/td>/g)||[]).length,v.nodes.length);
+  }
+});
+test("historical fixture disposition is not rewritten by current unavailability",()=>{
+  const v=projection(),old=v.work[2];
+  for(const availability of ["revoked","retention_expired","purge_pending","payload_purged","original_unavailable"]){
+    const x=input();x.work[2].availability=availability;
+    x.work[2].executionAuthorized=true;x.work[2].replayEstablished=true;
+    const w=projectFixture(x).work[2];
+    assert.equal(w.receiptDisposition,old.receiptDisposition);
+    assert.equal(w.semanticOutcome,old.semanticOutcome);
+    assert.equal(w.replayState,"unavailable");
+    assert.equal(w.executionAuthorized,false);
+    assert.equal(w.semanticReceiptCreated,false);
+  }
+  assert.equal(old.replayState,"not_established_in_view");
+});
