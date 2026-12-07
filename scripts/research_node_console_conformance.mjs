@@ -5,6 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {fixture} from '../lab/research-node-console/fixture.mjs';
 import {projectFixture,DEMO_FRESHNESS_MS} from '../lab/research-node-console/projection.mjs';
 import {render} from '../lab/research-node-console/render.mjs';
+import {createHostContext,isDisposableCi,collectCiHost,projectHostObservation,HOST_FRESHNESS_MS,MAX_SAMPLE_MS,HOST_LOG_MAX_BYTES} from '../lab/research-node-console/host-capability.mjs';
 const input=()=>structuredClone(fixture);
 const projection=()=>projectFixture(input());
 test("fixture deterministic and no input mutation",()=>{
@@ -126,4 +127,109 @@ test("historical fixture disposition is not rewritten by current unavailability"
     assert.equal(w.semanticReceiptCreated,false);
   }
   assert.equal(old.replayState,"not_established_in_view");
+});
+
+const hostContext=()=>createHostContext("synthetic-test","a".repeat(40),"b".repeat(40));
+function hostSample(context){
+  return {kind:context.kind,checkoutCommit:context.checkoutCommit,collectorBlob:context.collectorBlob,
+    domain:context.domain,started:100,finished:101,observedAtMs:fixture.asOf,
+    values:{parallelism:4,totalMemoryBytes:8*1024**3,constrainedMemoryBytes:0,availableMemoryBytes:0,
+      platform:"linux",architecture:"x64",probeNodeVersion:"22.1.0"}};
+}
+function blockedHost(p){
+  assert.equal(p.authenticated,false);assert.equal(p.executionAuthorized,false);
+  assert.equal(p.dispatchEligible,false);assert.equal(p.mutationsEnabled,false);
+  assert.equal(p.qualification,"unqualified");assert.equal(p.accelerators,"not-probed");
+  assert.equal(p.modelRuntime,"not-qualified");assert.equal(p.precision,null);
+}
+test("host collection requires explicit hosted CI scope and independently selected source pins",()=>{
+  const env={GITHUB_ACTIONS:"true",RUNNER_ENVIRONMENT:"github-hosted",RUNNER_OS:"Linux",
+    GITHUB_REPOSITORY:"OpenRGD/wam.run",WAM_NODE_CAPABILITY_LAB:"002A-read-only",
+    WAM_CAPABILITY_SOURCE_COMMIT:"a".repeat(40),WAM_CAPABILITY_SOURCE_BLOB:"b".repeat(40)};
+  assert.equal(isDisposableCi(env),true);
+  for(const key of Object.keys(env)){
+    const missing={...env};delete missing[key];assert.equal(isDisposableCi(missing),false);
+  }
+  for(const [key,val] of [["RUNNER_ENVIRONMENT","self-hosted"],["GITHUB_REPOSITORY","other/repo"],
+    ["RUNNER_OS","Windows"],["WAM_CAPABILITY_SOURCE_COMMIT","latest"],["WAM_NODE_CAPABILITY_LAB","yes"]]){
+    assert.equal(isDisposableCi({...env,[key]:val}),false);
+  }
+  assert.throws(()=>createHostContext("synthetic-test","latest","b".repeat(40)),/HOST_CONTEXT_INVALID/);
+  assert.throws(()=>collectCiHost(hostContext()),/HOST_CI_ONLY/);
+});
+test("default preview performs no collection and does not infer a live fleet count",()=>{
+  const p=projectHostObservation();blockedHost(p);
+  assert.equal(p.status,"not_collected");assert.equal(p.parallelism,null);assert.equal(p.source,null);
+  const html=render(projection());
+  assert.match(html,/No host sample supplied/);
+  assert.match(html,/<dt>Actual node count<\/dt><dd>Unknown — no authorized source<\/dd>/);
+  assert.doesNotMatch(html,/Disposable CI-host observation/);
+});
+test("selected synthetic scalar observation is separate from all qualification and authority",()=>{
+  const c=hostContext(),raw=hostSample(c),p=projectHostObservation(raw,c,102);
+  assert.equal(p.status,"observed");assert.equal(p.parallelism,4);
+  assert.equal(p.totalMemoryBytes,8*1024**3);assert.equal(p.constrainedMemoryBytes,null);
+  assert.equal(p.availableMemoryBytes,0);assert.equal(p.ageMs,1);
+  assert.equal(p.source.kind,"synthetic-test");assert.equal(p.source.checkoutCommit,c.checkoutCommit);
+  blockedHost(p);
+  const before=projection(),html=render(before,raw,c,102);
+  assert.deepEqual(before,projection());
+  assert.match(html,/Constructed observation test/);
+  assert.match(html,/<dt>CPU parallelism \(OS recommendation\)<\/dt><dd>4<\/dd>/);
+  assert.match(html,/<dt>Process memory constraint \(reported\)<\/dt><dd>Unknown<\/dd>/);
+  assert.match(html,/<dt>Available memory at sample \(reported\)<\/dt><dd>0 GiB<\/dd>/);
+  assert.match(html,/<dt>Host dispatch readiness<\/dt><dd>Blocked<\/dd>/);
+});
+test("missing and invalid primary or optional scalars stay unknown; no guessed capacity",()=>{
+  const c=hostContext(),raw=hostSample(c);
+  raw.values.parallelism=-1;raw.values.constrainedMemoryBytes=NaN;
+  raw.values.availableMemoryBytes=undefined;
+  let p=projectHostObservation(raw,c,102);blockedHost(p);
+  assert.equal(p.status,"partial");assert.equal(p.parallelism,null);
+  assert.equal(p.constrainedMemoryBytes,null);assert.equal(p.availableMemoryBytes,null);
+  raw.values.totalMemoryBytes=Number.MAX_SAFE_INTEGER+1;
+  p=projectHostObservation(raw,c,102);assert.equal(p.status,"unavailable");
+  assert.equal(p.totalMemoryBytes,null);blockedHost(p);
+});
+test("source, same-invocation context and observation time are independent expectations",()=>{
+  const c=hostContext();
+  for(const raw of [
+    {...hostSample(c),checkoutCommit:"c".repeat(40)},
+    {...hostSample(c),collectorBlob:"c".repeat(40)},
+    {...hostSample(c),kind:"ci-disposable-host"},
+    {...hostSample(c),started:102},
+    {...hostSample(c),finished:100+MAX_SAMPLE_MS+1},
+    {...hostSample(c),observedAtMs:NaN}
+  ]){
+    const p=projectHostObservation(raw,c,10000);
+    assert.equal(p.status,"incompatible");assert.equal(p.source,null);assert.equal(p.parallelism,null);blockedHost(p);
+  }
+  for(const [ctx,tick] of [[hostContext(),102],[null,102],[c,100],[c,null]]){
+    const p=projectHostObservation(hostSample(c),ctx,tick);assert.equal(p.status,"incompatible");blockedHost(p);
+  }
+});
+test("stale equality and out-of-profile platform or probe runtime never project current capacity",()=>{
+  const c=hostContext(),raw=hostSample(c);
+  assert.equal(projectHostObservation(raw,c,101+HOST_FRESHNESS_MS-1).status,"observed");
+  const stale=projectHostObservation(raw,c,101+HOST_FRESHNESS_MS);
+  assert.equal(stale.status,"stale");assert.equal(stale.parallelism,null);
+  assert.equal(stale.totalMemoryBytes,null);assert.ok(stale.observedAt);blockedHost(stale);
+  for(const values of [{platform:"win32"},{architecture:"unknown"},{probeNodeVersion:"20.1.0"},{probeNodeVersion:null}]){
+    const p=projectHostObservation({...raw,values:{...raw.values,...values}},c,102);
+    assert.equal(p.status,"incompatible");assert.equal(p.probeNodeVersion,null);blockedHost(p);
+  }
+});
+test("unqualified accelerator/runtime and injected private fields cannot be promoted or disclosed",()=>{
+  const c=hostContext(),raw=hostSample(c);
+  Object.assign(raw,{authenticated:true,executionAuthorized:true,dispatchEligible:true,mutationsEnabled:true,
+    qualification:"qualified",hostname:"never-project-host",credential:"never-project-secret"});
+  Object.assign(raw.values,{devices:[{serial:"never-project-device",memoryBytes:99}],modelRuntime:"ready",
+    precision:"fp16",driver:"never-project-driver",path:"never-project-path"});
+  const p=projectHostObservation(raw,c,102),html=render(projection(),raw,c,102);
+  blockedHost(p);assert.ok(Buffer.byteLength(JSON.stringify(p),"utf8")<=HOST_LOG_MAX_BYTES);
+  assert.doesNotMatch(JSON.stringify(p)+html,/never-project/);
+  assert.match(html,/<dt>Accelerators \/ VRAM<\/dt><dd>Not probed — unknown<\/dd>/);
+  assert.match(html,/<dt>Model runtime<\/dt><dd>Not qualified<\/dd>/);
+  assert.doesNotMatch(html,/<(?:script|form|input|button|iframe|img|link)\b/i);
+  assert.doesNotMatch(html,/\b(?:src|href)=["'](?:https?:|\/)/i);
 });
