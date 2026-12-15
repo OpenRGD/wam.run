@@ -100,7 +100,7 @@ const config = {
       [
         [
           "Current status",
-          "No public run evidence has been admitted to this candidate. No recorded experiments yet. Internal engineering fixtures are not a public benchmark or independent replication."
+          "No public run evidence has been admitted to this candidate. Internal engineering fixtures are not a public benchmark or independent replication."
         ],
         [
           "Evidence classification",

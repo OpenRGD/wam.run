@@ -66,6 +66,6 @@ require(lock['owner']=='OpenRGD/worldactionmodels.org' and lock['version']=='0.1
 evidence=json.loads((root/'contracts/run-evidence.schema.json').read_text());require(evidence['properties']['model']['$ref']=='vendor/model-ref.schema.json','Schema reference must resolve locally')
 require(evidence['properties']['environment']['properties']['mode']['enum']==['offline','simulation'],'Non-actuating contract boundary')
 require('not executable' in (dist/'index.html').read_text(),'Non-execution notice missing')
-require('No recorded experiments yet.' in (dist/'evidence/index.html').read_text(),'Evidence must remain empty')
+require('No public run evidence has been admitted' in (dist/'evidence/index.html').read_text(),'Public evidence must remain unadmitted')
 require(not (root/'registry.json').exists(),'No duplicated registry')
 print(f'PASS {host}: {len(seen)} owned pages, unique canonical/title/description/body, valid internal links, 2 peer references, noindex, standalone build, role boundaries.')
