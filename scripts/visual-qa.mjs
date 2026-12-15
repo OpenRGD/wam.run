@@ -3,11 +3,11 @@
 // Chromium is supplied by the existing hosted CI runner.
 import {spawn,spawnSync} from 'node:child_process';
 import {createServer} from 'node:http';
-import {readFileSync,mkdtempSync,rmSync,existsSync} from 'node:fs';
+import {readFileSync,mkdtempSync,existsSync} from 'node:fs';
+import {rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
-import {once} from 'node:events';
 import assert from 'node:assert/strict';
 const policy=JSON.parse(readFileSync('site-policy.json','utf8'));
 const vercel=JSON.parse(readFileSync('vercel.json','utf8'));
@@ -25,7 +25,7 @@ const server=createServer((req,res)=>{
 await new Promise((ok,fail)=>{server.once('error',fail);server.listen(0,'127.0.0.1',ok)});
 const origin='http://127.0.0.1:'+server.address().port;
 const temp=mkdtempSync(join(tmpdir(),'wam-visual-'));
-let chrome,ws;
+let chrome,ws,acceptance;
 const pending=new Map();let seq=0,launchError=null;
 const check=(condition,message)=>assert.ok(condition,message);
 async function retry(fn,label,ms=12000){
@@ -135,7 +135,7 @@ try{
  const binary=['google-chrome','google-chrome-stable','chromium','chromium-browser'].find(n=>spawnSync(n,['--version'],{stdio:'ignore'}).status===0);
  check(binary,'preinstalled Chromium required');
  console.log('WAM_QA_BROWSER '+spawnSync(binary,['--version'],{encoding:'utf8'}).stdout.trim());
- chrome=spawn(binary,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--disable-background-networking','--disable-sync','--no-first-run','--no-default-browser-check','--remote-debugging-address=127.0.0.1','--remote-debugging-port=0','--user-data-dir='+temp,'about:blank'],{stdio:['ignore','ignore','pipe']});
+ chrome=spawn(binary,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--disable-background-networking','--disable-sync','--no-first-run','--no-default-browser-check','--remote-debugging-address=127.0.0.1','--remote-debugging-port=0','--user-data-dir='+temp,'about:blank'],{stdio:['ignore','ignore','pipe'],detached:process.platform==='linux'});
  chrome.stderr.resume();chrome.on('error',e=>{launchError=e});
  const port=await retry(()=>{if(launchError)throw launchError;const f=join(temp,'DevToolsActivePort');return existsSync(f)&&readFileSync(f,'utf8').split('\n')[0]},'DevTools port');
  const page=await retry(async()=>{const x=await fetch('http://127.0.0.1:'+port+'/json/list').then(r=>r.json());return x.find(v=>v.type==='page')},'DevTools page');
@@ -158,15 +158,44 @@ try{
   if(width===1280||width===320)for(const path of ['/','/protocol/'])await keyboard(path,width);
  }
  check(!failures.length,JSON.stringify(failures));
- console.log('WAM_QA_ACCEPTANCE '+total+' layout cases; '+samples+' rendered text samples; min contrast '+min+'; 4 keyboard cases; PASS');
+ acceptance='WAM_QA_ACCEPTANCE '+total+' layout cases; '+samples+' rendered text samples; min contrast '+min+'; 4 keyboard cases; PASS';
 }finally{
+ // Graceful browser shutdown first: Chrome child processes can otherwise
+ // recreate profile files while cleanup is in progress.
  for(const p of pending.values()){clearTimeout(p.timer);p.fail(Error('QA teardown'))}
- if(ws)ws.close();
- if(chrome&&chrome.exitCode===null&&chrome.signalCode===null){
-  chrome.kill('SIGTERM');
-  await Promise.race([once(chrome,'exit'),delay(2000)]);
-  if(chrome.exitCode===null&&chrome.signalCode===null)chrome.kill('SIGKILL');
+ pending.clear();
+ const running=()=>chrome?.pid&&chrome.exitCode===null&&chrome.signalCode===null;
+ const waitExit=async(ms)=>{
+  const deadline=Date.now()+ms;
+  while(running()&&Date.now()<deadline)await delay(50);
+  return !running();
+ };
+ const signalOwnedGroup=signal=>{
+  if(!chrome?.pid)return;
+  try{
+   if(process.platform==='linux')process.kill(-chrome.pid,signal);
+   else if(running())chrome.kill(signal);
+  }catch(e){if(e.code!=='ESRCH')throw e}
+ };
+ try{
+  if(running()&&ws?.readyState===WebSocket.OPEN){
+   // No response is required: Browser.close may close the transport.
+   ws.send(JSON.stringify({id:++seq,method:'Browser.close'}));
+   await waitExit(5000);
+  }
+  if(ws&&ws.readyState!==WebSocket.CLOSED)ws.close();
+  if(running()){signalOwnedGroup('SIGTERM');await waitExit(2000)}
+  // Signal only the isolated process group created by this test, including
+  // any remaining helpers, never another browser or an arbitrary PID.
+  if(process.platform==='linux'||running())signalOwnedGroup('SIGKILL');
+  check(await waitExit(3000),'browser process did not exit');
+ }finally{
+  server.closeAllConnections();await new Promise(ok=>server.close(ok));
+  // Asynchronous bounded retries let the browser finish releasing its profile.
+  await rm(temp,{recursive:true,force:true,maxRetries:10,retryDelay:150});
+  check(!existsSync(temp),'temporary browser profile remains');
  }
- server.closeAllConnections();await new Promise(ok=>server.close(ok));
- rmSync(temp,{recursive:true,force:true,maxRetries:3,retryDelay:100});
 }
+check(!!acceptance,'browser acceptance not completed');
+console.log('WAM_QA_TEARDOWN PASS');
+console.log(acceptance);
