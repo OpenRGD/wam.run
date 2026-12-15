@@ -6,6 +6,12 @@
   "owned_routes": [
     "/",
     "/protocol/",
+    "/architecture/",
+    "/inference/",
+    "/environments/",
+    "/resources/",
+    "/benchmarking/",
+    "/nodes/",
     "/evidence/",
     "/reproducibility/",
     "/safety/"
@@ -19,6 +25,12 @@
   "indexable_routes": [
     "/",
     "/protocol/",
+    "/architecture/",
+    "/inference/",
+    "/environments/",
+    "/resources/",
+    "/benchmarking/",
+    "/nodes/",
     "/reproducibility/",
     "/safety/"
   ]

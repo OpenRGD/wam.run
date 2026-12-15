@@ -68,7 +68,7 @@ for f in files:
  require(p.canonical==[canonical],f'Wrong canonical {f}: {p.canonical}')
  require(p.robots==['index,follow' if indexing and path in indexable else 'noindex,follow'] and p.h1==1 and len(p.desc)==1 and bool(p.desc[0]) and bool(p.title),f'Page metadata {f}')
  require('content' in p.ids and 'lang="en"' in raw and p.css==['/styles.css'],f'Shell {f}')
- body=hashlib.sha256(raw.split('<main id="content">',1)[1].split('</main>',1)[0].encode()).hexdigest()
+ body=hashlib.sha256(raw.split('<main id="content" tabindex="-1">',1)[1].split('</main>',1)[0].encode()).hexdigest()
  require(path not in seen and p.title not in titles and p.desc[0] not in descriptions and body not in bodies,f'Duplicate page {f}')
  seen.add(path);titles.add(p.title);descriptions.add(p.desc[0]);bodies.add(body)
  for link in p.links:
@@ -88,4 +88,26 @@ require(evidence['properties']['environment']['properties']['mode']['enum']==['o
 require('not executable' in (dist/'index.html').read_text(),'Non-execution notice missing')
 require('No public run evidence has been published' in (dist/'evidence/index.html').read_text(),'Public evidence must remain unadmitted')
 require(not (root/'registry.json').exists(),'No duplicated registry')
+
+# Execution vertical reference: index-ready informational routes only; empty evidence remains excluded.
+if key=='run':
+ expected={'/','/protocol/','/architecture/','/inference/','/environments/','/resources/','/benchmarking/','/nodes/','/evidence/','/reproducibility/','/safety/'}
+ require(seen==expected,'Technical topic coverage')
+ require(indexable==expected-{'/evidence/'},'Exact technical index allowlist; evidence excluded')
+ home=Page();home.feed((dist/'index.html').read_text())
+ require(expected-{'/'}<=set(home.links),'Homepage must link to every technical topic')
+ for f in files:
+  raw=f.read_text()
+  require('v0.1' in raw,'Missing edition marker')
+  require('<main id="content" tabindex="-1">' in raw,'Keyboard skip target')
+  if route(f)!='/':require('aria-label="On this page"' in raw and raw.index('aria-label="On this page"')<raw.index('<article class="article-body">'),'Outline must precede article in reading order')
+  if route(f)!='/':
+   p=Page();p.feed(raw)
+   require(len({u for u in p.links if u in expected and u not in {route(f),'/'}})>=2,'Missing technical cross-links')
+ require('Proposed architecture' in (dist/'index.html').read_text() and 'Laboratory fixture' in (dist/'index.html').read_text() and 'Actual observation' in (dist/'index.html').read_text() and 'Operational capability' in (dist/'index.html').read_text(),'Maturity taxonomy absent')
+ require('not a valid RunEvidence payload' in (dist/'protocol/index.html').read_text(),'Conceptual example scope')
+ require('No public run evidence has been published' in (dist/'evidence/index.html').read_text(),'Evidence must remain unavailable')
+ require('no public node registry' in (dist/'nodes/index.html').read_text().lower(),'Node availability boundary')
+ require('no public runtime' in (dist/'safety/index.html').read_text().lower(),'Safety availability boundary')
+
 print(f'PASS {host}: {len(seen)} owned pages, {len(indexable) if indexing else 0} indexable, exact sitemap, security policy, valid links, role boundaries.')
