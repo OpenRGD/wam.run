@@ -62,7 +62,7 @@ for f in files:
  require(p.canonical==[canonical],f'Wrong canonical {f}: {p.canonical}')
  require(p.robots==['index,follow' if indexing and path in indexable else 'noindex,follow'] and p.h1==1 and len(p.desc)==1 and bool(p.desc[0]) and bool(p.title),f'Page metadata {f}')
  require('content' in p.ids and 'lang="en"' in raw and p.css==['/styles.css'],f'Shell {f}')
- body=hashlib.sha256(raw.split('<main id="content">',1)[1].split('</main>',1)[0].encode()).hexdigest()
+ body=hashlib.sha256(raw.split('<main id="content" tabindex="-1">',1)[1].split('</main>',1)[0].encode()).hexdigest()
  require(path not in seen and p.title not in titles and p.desc[0] not in descriptions and body not in bodies,f'Duplicate page {f}')
  seen.add(path);titles.add(p.title);descriptions.add(p.desc[0]);bodies.add(body)
  for link in p.links:
