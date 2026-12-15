@@ -20,11 +20,11 @@ const config = {
     ]
   ],
   "home": {
-    "title": "Execution protocols and reproducibility | wam.run",
+    "title": "wam.run — Execution protocols and reproducibility",
     "desc": "A proposed reproducibility and execution evidence lab for predictive action systems, with explicit qualification boundaries.",
-    "eyebrow": "EXECUTION",
-    "headline": "Execution, evidence and reproducibility",
-    "lead": "A technical research initiative for versioned run protocols, bounded execution and traceable observations. Prediction is not permission.",
+    "eyebrow": "WAM.RUN",
+    "headline": "Execution and reproducibility",
+    "lead": "Technical research into reproducible execution of predictive action models. The programme focuses on versioned run specifications, resource accounting and traceable observations.",
     "cta": [
       [
         "/protocol/",
@@ -35,29 +35,29 @@ const config = {
         "Safety and authorization"
       ]
     ],
-    "status": "Execution design · v0.1",
-    "boundary": "This site is not executable. No public runtime, API, enrolled fleet, hosted model or robot control is available.",
+    "status": "Technical documentation · v0.1",
+    "boundary": "This site is not executable. No public runtime or robot control service is available.",
     "diagram": [
       "Declare",
       "Qualify",
       "Observe"
     ],
-    "section": "Execution research",
+    "section": "Technical reference",
     "cards": [
       [
         "/protocol/",
         "Run protocol",
-        "Separate the intended experiment from the identity, context and authorization needed to perform it."
+        "How to describe an experiment and its execution context."
       ],
       [
         "/evidence/",
-        "Evidence registry",
-        "Understand how recorded observations differ from claims and why missing evidence matters."
+        "Run evidence",
+        "Observations, failures and the current evidence catalogue."
       ],
       [
         "/reproducibility/",
         "Reproducibility",
-        "Compare exact artifacts, environments, resource bounds and reported failures."
+        "Artifact versions, measurement conditions and repeatability."
       ]
     ]
   },
@@ -65,110 +65,106 @@ const config = {
     [
       "/protocol/",
       "Run protocol",
-      "Proposed run context, artifact identity and reproducibility principles for bounded execution.",
-      "Protocol / proposal",
-      "Execution protocol",
-      "A proposed run describes what should be observed. It does not by itself authorize an execution.",
+      "A run specification describes the intended experiment and the conditions required to interpret the resulting observations.",
+      "EXECUTION",
+      "Run protocol",
+      "A run specification describes the intended experiment and the conditions required to interpret the resulting observations.",
       [
         [
-          "Identity",
-          "Distinguish a logical model identity from the exact selected artifact and its provenance. A local file or alias is not independent proof of expected identity."
+          "Artifact identity",
+          "Identify the model and the exact artifact used. A name, alias or latest-version pointer does not uniquely identify the bytes evaluated."
         ],
         [
-          "Context",
-          "Declare the task, environment, resource limits, runtime, precision and applicable evaluation protocol. Missing evidence remains unknown."
+          "Execution context",
+          "Record the task, inputs, runtime, precision, hardware and resource limits. A comparison is meaningful only within compatible measurement conditions."
         ],
         [
           "Authorization",
-          "Separate operator and workload permissions from artifact identity. No public execution API is available."
+          "A run specification is not execution permission. Operator, workload and environment authorization are distinct from artifact identity."
         ],
         [
-          "Result",
-          "An observation must retain outcome, failure and resource information under its exact context. A successful build or receipt does not establish a scientific conclusion."
+          "Observations",
+          "Record the outcome and measured resources alongside failures, timeouts and unavailable evidence. A successful build does not establish a scientific result."
         ]
       ],
       "/evidence/",
-      "Explore the evidence boundary"
+      "Run evidence"
     ],
     [
       "/evidence/",
-      "Execution evidence registry",
-      "Evidence classification and public admission status for wam.run.",
-      "Evidence / public status",
-      "Execution evidence",
-      "A public evidence record should make its scope, source, limitations and reproducibility clear.",
+      "Run evidence",
+      "The catalogue will distinguish author-reported results, engineering tests and independently reproduced observations.",
+      "EVIDENCE",
+      "Run evidence",
+      "The catalogue will distinguish author-reported results, engineering tests and independently reproduced observations.",
       [
         [
-          "Current status",
-          "No public run evidence has been admitted. Internal engineering tests are not a public benchmark or independent replication."
+          "Availability",
+          "No public run evidence has been published. Internal engineering tests are not independent replication or public benchmark results."
         ],
         [
-          "Evidence classification",
-          "Author reports, controlled lab tests and independently reproduced observations have different meanings. Avoid implying they are equivalent."
-        ],
-        [
-          "Failed observations",
-          "Unavailable, unauthorized, invalid or incomplete evidence is not a successful run. Retain the appropriate status and avoid replacing it with an invented value."
+          "Evidence",
+          "A record needs a specified protocol, artifact identity, execution context, measured outcome and limitations."
         ]
       ],
       "/reproducibility/",
-      "Review reproducibility principles"
+      "Reproducibility"
     ],
     [
       "/reproducibility/",
-      "Reproducibility principles",
-      "Exact artifact, environment, resource and evidence principles for reproducible model execution.",
-      "Reproducibility",
       "Reproducible execution",
-      "A reproducible procedure needs more than executable code: the selected artifacts, inputs, environment and output interpretation must be traceable.",
+      "Repeating a command is insufficient if the artifact, inputs, environment or interpretation have changed.",
+      "MEASUREMENT",
+      "Reproducible execution",
+      "Repeating a command is insufficient if the artifact, inputs, environment or interpretation have changed.",
       [
         [
-          "Version and source",
-          "Record exact authorized identities for inputs, configuration and source. An unavailable original cannot silently be replaced with a newer version."
+          "Inputs and versions",
+          "Record exact authorized input and artifact versions, configuration and source revision. Do not silently substitute newer or reconstructed artifacts for missing originals."
         ],
         [
-          "Measurement",
-          "Declare resource caps, timing scope, hardware and runtime. Retain all attempts and failures rather than comparing favourable successful rows alone."
+          "Resource measurement",
+          "Distinguish wall time, CPU time, memory and the scope of measurement. A per-process measurement may not represent the total resources consumed by a procedure."
         ],
         [
-          "Independence",
-          "A separate reviewer must assess the evidence and its limits before an independent replication claim can be made."
+          "Failure accounting",
+          "Report failed and unavailable attempts with their context. Comparing only successful rows can misrepresent performance."
         ],
         [
-          "Scope",
-          "The public website is documentation only. No run submission, model loading or execution authority is granted here."
+          "Independent replication",
+          "A replication claim needs an independently assessed procedure and evidence; a second run under the same operator is not by itself independent replication."
         ]
       ],
       "/safety/",
-      "Read safety and qualification"
+      "Execution safety"
     ],
     [
       "/safety/",
-      "Execution safety and qualification",
-      "Non-actuating public boundaries and staged qualification for execution research.",
-      "Safety / boundary",
-      "Safety and authorization",
-      "An action suggested by an artificial system is not an instruction to a physical robot without a separately qualified authority and safety boundary.",
+      "Execution safety",
+      "A predicted action is a proposal. Operating a physical system requires a separate authority and safety boundary.",
+      "AUTHORIZATION",
+      "Execution safety",
+      "A predicted action is a proposal. Operating a physical system requires a separate authority and safety boundary.",
       [
         [
-          "Offline first",
-          "Development begins with bounded fixtures, artifact inspection and offline or simulation scopes. A test pass is not approval for actual actuation."
+          "Qualification",
+          "Development begins with bounded fixtures, artifact inspection and offline or simulated evaluation. Laboratory success does not authorize physical operation."
         ],
         [
           "Identity and scope",
-          "A logical node, credential, operator appointment and current authorization are distinct. A connected network is not an identity or grant."
+          "A network connection, a node identity and a current operator grant are different properties. Valid access must be checked against the exact authorized scope."
         ],
         [
-          "Current status",
-          "There is no public robot control service or authorized physical execution. The site provides documentation only."
+          "Current availability",
+          "There is no public robot control service or authorized physical execution. This site provides documentation only."
         ],
         [
-          "Fail closed",
-          "Missing authority, expired scope or uncertain evidence must not become an automatic retry or fallback into a physical action."
+          "Failure handling",
+          "Missing authority, expired scope or uncertain evidence must not become an automatic retry or a physical action."
         ]
       ],
       "/protocol/",
-      "Review the run protocol"
+      "Run protocol"
     ]
   ]
 };
