@@ -11,7 +11,7 @@ npm test
 python -m http.server 8100 --bind 127.0.0.1 --directory dist
 ```
 
-The test simulates production-main, non-main production, preview and local builds. It verifies route ownership, canonical metadata, exact sitemap, link integrity, static security policies and documentary contract boundaries. The production sitemap remains restricted to the previously reviewed indexable routes. New references and evidence remain noindex pending review; noindex is not authentication.
+The test simulates production-main, non-main production, preview and local builds. It verifies route ownership, canonical metadata, exact sitemap, link integrity, static security policies and documentary contract boundaries. The candidate production-main sitemap lists ten technical reference routes; the unpopulated evidence area remains noindex and outside the sitemap. Preview, non-main and local builds remain noindex with no sitemap. Noindex is not authentication. Release requires owner review and actual deployed HTTP acceptance. PR CI also runs a disposable Chromium smoke check against locally built preview HTML; no new browser package, live service or credential.
 
 ## Public and editorial boundaries
 

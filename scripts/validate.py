@@ -83,16 +83,18 @@ require('not executable' in (dist/'index.html').read_text(),'Non-execution notic
 require('No public run evidence has been published' in (dist/'evidence/index.html').read_text(),'Public evidence must remain unadmitted')
 require(not (root/'registry.json').exists(),'No duplicated registry')
 
-# Execution vertical reference: new informational routes remain noindex pending review.
+# Execution vertical reference: index-ready informational routes only; empty evidence remains excluded.
 if key=='run':
  expected={'/','/protocol/','/architecture/','/inference/','/environments/','/resources/','/benchmarking/','/nodes/','/evidence/','/reproducibility/','/safety/'}
  require(seen==expected,'Technical topic coverage')
- require(indexable=={'/','/protocol/','/reproducibility/','/safety/'},'Preserve reviewed index allowlist')
+ require(indexable==expected-{'/evidence/'},'Exact technical index allowlist; evidence excluded')
  home=Page();home.feed((dist/'index.html').read_text())
  require(expected-{'/'}<=set(home.links),'Homepage must link to every technical topic')
  for f in files:
   raw=f.read_text()
   require('v0.1' in raw,'Missing edition marker')
+  require('<main id="content" tabindex="-1">' in raw,'Keyboard skip target')
+  if route(f)!='/':require('aria-label="On this page"' in raw and raw.index('aria-label="On this page"')<raw.index('<article class="article-body">'),'Outline must precede article in reading order')
   if route(f)!='/':
    p=Page();p.feed(raw)
    require(len({u for u in p.links if u in expected and u not in {route(f),'/'}})>=2,'Missing technical cross-links')

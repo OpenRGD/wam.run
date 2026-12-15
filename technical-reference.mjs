@@ -18,7 +18,7 @@ export const config = {
         ],
         [
           "A result is a separate record",
-          "The public RunEvidence v0.1 draft describes offline or simulation records, including model reference, artifact digest, environment, protocol revision, seed, outcome, provenance and evidence digests. Its outcomes are completed, failed, timeout and aborted. It is a documentary schema, not a scheduler, a run submission format or an accepted execution ABI."
+          "The public RunEvidence v0.1 draft describes offline or simulation records, including model reference, artifact digest, environment, protocol revision, seed, outcome, provenance and evidence digests. Its outcome enum lists completed, failed, timeout and aborted. Schema validity alone neither establishes that a run happened nor proves its authorization or scientific validity. It is not a scheduler, run submission format or accepted execution ABI."
         ],
         [
           "Preserve attempt boundaries",
@@ -117,7 +117,7 @@ export const config = {
         ],
         [
           "Measure the correct interval",
-          "Distinguish model forward-pass latency from end-to-end inference, preprocessing and postprocessing. Warm-up, batch size, synchronization and device placement can change observed timing. Compare equivalent workloads and include failed attempts."
+          "Distinguish model forward-pass latency from end-to-end inference, preprocessing and postprocessing. Warm-up, batch size, device placement and asynchronous execution affect the interval being measured. For GPU workloads define the synchronization or device-event timing boundary explicitly; host enqueue time is not necessarily completed GPU computation. Compare equivalent workloads and include failed attempts."
         ],
         [
           "Proposal is not actuation",
@@ -129,6 +129,13 @@ export const config = {
         "/resources/",
         "/benchmarking/",
         "/safety/"
+      ],
+      "references": [
+        [
+          "NVIDIA CUDA C++ Best Practices Guide — Timing",
+          "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#timing",
+          "Illustrates CPU/GPU timing and asynchronous completion; not a claim of CUDA support in WAM."
+        ]
       ]
     },
     {
@@ -144,7 +151,7 @@ export const config = {
         ],
         [
           "Offline and simulation",
-          "Offline evaluation consumes recorded or synthetic inputs without issuing physical commands. Simulation evaluates behavior within a specified virtual environment, including dynamics, observation generation and reset semantics. The documentary RunEvidence draft admits only these two modes."
+          "Offline evaluation consumes recorded or synthetic inputs without issuing physical commands. Simulation evaluates behavior within a specified virtual environment, including dynamics, observation generation and reset semantics. The documentary RunEvidence draft's mode enum contains only these two values; this is a documentary restriction, not operational admission."
         ],
         [
           "Isolation and lifecycle",
@@ -268,7 +275,7 @@ export const config = {
         ],
         [
           "Identify bytes and lineage",
-          "Use exact artifact and evidence digests, the associated model reference, adapter and protocol revisions. A digest identifies bytes relative to the selected algorithm; it does not establish the author, license, truth, currentness or authorization. Missing originals must not be silently reconstructed."
+          "Use exact artifact and evidence digests, the associated model reference, adapter and protocol revisions. A cryptographic digest can check whether bytes match an independently selected expected digest, subject to the hash algorithm's security assumptions. It does not by itself establish the author, license, truth, currentness or authorization. Missing originals must not be silently reconstructed."
         ],
         [
           "Record provenance and scope",
@@ -299,11 +306,11 @@ export const config = {
         ],
         [
           "Repeatability and replication",
-          "Repeatability concerns a specified procedure under comparable conditions; reproduction in another environment may expose sensitivity to platform or implementation. Independent replication needs independently assessed procedure and evidence, not merely a second run by the same operator."
+          "In this reference, repeatability concerns a specified procedure under comparable conditions; evaluating the same artifacts in another environment may expose platform or implementation sensitivity. Independent replication needs independently assessed procedure and evidence, not merely a second run by the same operator. Terminology varies across research communities; name the actual procedure and conditions rather than relying on a label."
         ],
         [
           "Account for variation and failures",
-          "Declare tolerances and metric definitions before comparison. Report variation and limitations alongside resource measurements and all attempted outcomes. Distinguish missing measurements from measured zeros; avoid inferring that a deterministic fixture proves model determinism."
+          "Declare tolerances and metric definitions before comparison. Report variation and limitations alongside resource measurements and all attempted outcomes. Distinguish missing measurements from measured zeros. Record relevant random generators and deterministic algorithm settings: identical seeds do not guarantee identical results across platforms or runtime releases. A deterministic fixture does not establish model determinism."
         ],
         [
           "Retain the evidence boundary",
@@ -316,7 +323,14 @@ export const config = {
         "/evidence/",
         "/safety/"
       ],
-      "source": true
+      "source": true,
+      "references": [
+        [
+          "PyTorch 2.12 documentation — Reproducibility",
+          "https://docs.pytorch.org/docs/2.12/notes/randomness.html",
+          "Framework example of platform, release, random state and determinism limitations; no PyTorch runtime qualification is implied."
+        ]
+      ]
     },
     {
       "path": "/safety/",

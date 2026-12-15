@@ -25,6 +25,12 @@
   "indexable_routes": [
     "/",
     "/protocol/",
+    "/architecture/",
+    "/inference/",
+    "/environments/",
+    "/resources/",
+    "/benchmarking/",
+    "/nodes/",
     "/reproducibility/",
     "/safety/"
   ]
