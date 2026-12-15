@@ -30,7 +30,7 @@ export function site({key,dir,nav}){
  }
  function finish(){
   if(paths.size!==policy.owned_routes.length||policy.owned_routes.some(p=>!paths.has(p)))throw Error('Output route mismatch');
-  put('styles.css',css);put('favicon.svg',mark.replace('aria-hidden="true"','xmlns="http://www.w3.org/2000/svg"'));
+  put('styles.css',css+'.technical-flow{display:grid;grid-template-columns:1fr;gap:12px;padding-left:28px;margin:20px 0}.diagram .technical-flow{list-style:decimal;display:grid;grid-template-columns:1fr;padding-left:24px;gap:10px}.technical-flow li{padding:10px 12px;border:1px solid var(--line);border-radius:7px;font-weight:650;text-align:left}.diagram .technical-flow li{border-color:#52617a;color:white;font-size:1rem;text-align:left}.spec-example{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px 18px}.spec-example dt{font-weight:750}.spec-example dd{margin:0;overflow-wrap:anywhere}@media(max-width:540px){.spec-example{grid-template-columns:1fr;gap:5px}.spec-example dd{margin-bottom:10px}}');put('favicon.svg',mark.replace('aria-hidden="true"','xmlns="http://www.w3.org/2000/svg"'));
   let robotsTxt='User-agent: *\nAllow: /\n';
   if(publicIndexing){
    put('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+policy.indexable_routes.map(p=>'  <url><loc>'+esc(info.host+p)+'</loc></url>').join('\n')+'\n</urlset>\n');
