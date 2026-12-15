@@ -7,12 +7,13 @@
     "/",
     "/protocol/",
     "/evidence/",
+    "/reproducibility/",
     "/safety/"
   ],
   "peer_hosts": [
     "worldactionmodel.org",
     "worldactionmodels.org"
   ],
-  "release_state": "foundation-preview",
+  "release_state": "public-informational-v0.1",
   "indexing": false
 }
