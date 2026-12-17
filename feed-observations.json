@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "origin": "https://wam.run",
+  "checkpoint_at": "2026-12-17T10:16:00Z",
+  "entries": [
+    {
+      "url": "https://wam.run/",
+      "content_sha256": "b157faaca1d833271fdaf31238be2a83ffa775e3449212d5f9e56b7811ad8e22",
+      "catalogued_at": "2026-12-17T10:16:00Z"
+    },
+    {
+      "url": "https://wam.run/protocol/",
+      "content_sha256": "5ef0ab60ec215d1da3cb9acbcfb7ee3ec6be439b9ae20b58cb0736c67cd33511",
+      "catalogued_at": "2026-12-17T10:16:00Z"
+    },
+    {
+      "url": "https://wam.run/architecture/",
+      "content_sha256": "656775f291ff658cbd69f3ec0e963c81ee1a1dac25aa6e3e1565f1b492334a58",
+      "catalogued_at": "2026-12-17T10:16:00Z"
+    },
+    {
+      "url": "https://wam.run/inference/",
+      "content_sha256": "903c611dc732d68984e3211a688df695d246269fe50f139ea94ad0a4a110e2c5",
+      "catalogued_at": "2026-12-17T10:16:00Z"
+    },
+    {
+      "url": "https://wam.run/environments/",
+      "content_sha256": "60fdcd10f041e3bc265c0a4e7d82a7a3b77fb993ebd8547356664269491e1534",
+      "catalogued_at": "2026-12-17T10:16:00Z"
+    },
+    {
+      "url": "https://wam.run/resources/",
+      "content_sha256": "c46811c67c78dc4f578f76574d268d1bea136ffd9bb7bd42c08ae4fcb521d31d",
+      "catalogued_at": "2026-12-17T10:16:00Z"
+    },
+    {
+      "url": "https://wam.run/benchmarking/",
+      "content_sha256": "53d91f384f950deb0ccaca5e017ecfef6addf824b71b67c5cf5f834223a5c9df",
+      "catalogued_at": "2026-12-17T10:16:00Z"
+    },
+    {
+      "url": "https://wam.run/nodes/",
+      "content_sha256": "560648bfaadb97c0ec06a58c119ff81467c8aac435b86efee03bf49c22c5ad05",
+      "catalogued_at": "2026-12-17T10:16:00Z"
+    },
+    {
+      "url": "https://wam.run/reproducibility/",
+      "content_sha256": "136a4bfd1a154f8d859a15be1f2a1d8e5d9ff7839a952c0d37d875c9f65bba",
+      "catalogued_at": "2026-12-17T10:16:00Z"
+    },
+    {
+      "url": "https://wam.run/safety/",
+      "content_sha256": "b397e9f88bbf3426973a2986fe028129d8bdb14ffe7a80b905ee0a725afc5908",
+      "catalogued_at": "2026-12-17T10:16:00Z"
+    }
+  ]
+}
