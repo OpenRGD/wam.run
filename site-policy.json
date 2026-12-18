@@ -6,13 +6,32 @@
   "owned_routes": [
     "/",
     "/protocol/",
+    "/architecture/",
+    "/inference/",
+    "/environments/",
+    "/resources/",
+    "/benchmarking/",
+    "/nodes/",
     "/evidence/",
+    "/reproducibility/",
     "/safety/"
   ],
   "peer_hosts": [
     "worldactionmodel.org",
     "worldactionmodels.org"
   ],
-  "release_state": "foundation-preview",
-  "indexing": false
+  "release_state": "public-informational-v0.1-seo",
+  "indexing": true,
+  "indexable_routes": [
+    "/",
+    "/protocol/",
+    "/architecture/",
+    "/inference/",
+    "/environments/",
+    "/resources/",
+    "/benchmarking/",
+    "/nodes/",
+    "/reproducibility/",
+    "/safety/"
+  ]
 }

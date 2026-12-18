@@ -228,7 +228,9 @@ class OfflineAdapterTests(unittest.TestCase):
         self.assertTrue(dist.is_dir())
         for p in dist.rglob("*"):
             self.assertFalse(p.name in ("protocol-fixture.json","mock_adapter.py","conformance.py") or p.suffix==".py")
-        self.assertIn("No recorded experiments yet.",(dist/"evidence/index.html").read_text())
+        evidence = (dist / "evidence/index.html").read_text(encoding="utf-8")
+        self.assertIn("No public run evidence has been published", evidence)
+        self.assertIn('<meta name="robots" content="noindex,follow">', evidence)
 
 if __name__=="__main__":
     unittest.main(verbosity=2)

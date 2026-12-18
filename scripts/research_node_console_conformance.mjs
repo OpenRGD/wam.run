@@ -75,10 +75,14 @@ test("read-only HTML with no live routes, no scripts or mutation controls",()=>{
   assert.doesNotMatch(html,/\b(?:src|href)=["'](?:https?:|\/)/i);
   assert.match(html,/Historical review/);assert.match(html,/Unknown/);
 });
-test("existing public build remains exactly four HTML routes and no prototype",()=>{
+test("public build retains four historical routes within exactly eleven HTML routes and no prototype",()=>{
   const dist=fileURLToPath(new URL('../dist/',import.meta.url));
   const html=readdirSync(dist,{recursive:true}).filter(x=>String(x).endsWith(".html")).map(x=>String(x).replaceAll("\\","/")).sort();
-  assert.deepEqual(html,["evidence/index.html","index.html","protocol/index.html","safety/index.html"]);
+  assert.deepEqual(html,["architecture/index.html","benchmarking/index.html","environments/index.html","evidence/index.html","index.html","inference/index.html","nodes/index.html","protocol/index.html","reproducibility/index.html","resources/index.html","safety/index.html"]);
+  for(const path of ["evidence/index.html","index.html","protocol/index.html","safety/index.html"])assert.ok(html.includes(path));
+  const evidence=readFileSync(dist+"/evidence/index.html","utf8");
+  assert.match(evidence,/No public run evidence has been published/);
+  assert.match(evidence,/<meta name="robots" content="noindex,follow">/);
   for(const path of html)assert.ok(!readFileSync(dist+"/"+path,"utf8").includes("Research Node Console"));
 });
 
