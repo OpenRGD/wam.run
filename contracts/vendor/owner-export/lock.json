@@ -1,0 +1,19 @@
+{
+  "owner": "OpenRGD/worldactionmodels.org",
+  "source_commit": "6f471ea218b3f20298a243af0fa631409c6828a7",
+  "status": "synthetic_candidate_only",
+  "files": [
+    {
+      "name": "revision_content_proof.py",
+      "source_path": "contracts/revision_content_proof.py",
+      "git_blob": "74a186a5b1e4c22b319f57d2ab7bce726da87ab1",
+      "sha256": "534635e583fc9a5145234f66fffd635379ba3c5fc83920135a98afa2b9e0aea4"
+    },
+    {
+      "name": "disclosure_boundary.py",
+      "source_path": "contracts/disclosure_boundary.py",
+      "git_blob": "0638680714ac2d7471fd21badee6b93aaedae9fb",
+      "sha256": "e0f3a78f86c23298dc1b48f08e317c131d9cddace0447d917e29776797c67374"
+    }
+  ]
+}

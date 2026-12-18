@@ -8,6 +8,28 @@ root=Path(__file__).resolve().parents[1]
 policy=json.loads((root/'site-policy.json').read_text());host=policy['host'];key=policy['role'];dist=root/'dist'
 def require(condition,reason):
  if not condition:raise AssertionError(reason)
+def validate_technical():
+ lock=json.loads((root/'contracts/vendor/model-ref.lock.json').read_text());schema=root/'contracts/vendor/model-ref.schema.json'
+ require(lock['owner']=='OpenRGD/worldactionmodels.org' and lock['version']=='0.1.0-draft' and lock['sha256']==hashlib.sha256(schema.read_bytes()).hexdigest(),'ModelRef pin mismatch')
+ # Candidate profile pin and conformance; never contact owner repo during build/test.
+ import subprocess
+ require(re.fullmatch(r'[0-9a-f]{40}',lock['source_commit']) is not None and lock['profile']=='wam-registry-snapshot-v1' and lock['status']=='candidate_not_released','Missing candidate provenance')
+ expected={'model-ref.schema.json','REGISTRY-SNAPSHOT-v1.md','registry-snapshot.schema.json','model_ref_resolver.py','model_ref_conformance.py','snapshot-fixture.json'}
+ require(len(lock['files'])==len(expected) and {f['name'] for f in lock['files']}==expected,'Unexpected vendor file set')
+ for f in lock['files']:
+  data=(root/'contracts/vendor'/f['name']).read_bytes()
+  require(f['source_path']=='contracts/'+f['name'] and hashlib.sha256(data).hexdigest()==f['sha256'],'Vendor SHA256 mismatch: '+f['name'])
+  require(hashlib.sha1(b'blob '+str(len(data)).encode('ascii')+bytes([0])+data).hexdigest()==f['git_blob'],'Vendor git blob mismatch: '+f['name'])
+ subprocess.run([sys.executable,'-X','utf8',str(root/'contracts/vendor/model_ref_conformance.py')],check=True)
+ print('PASS immutable owner candidate byte pins; no upstream fetch')
+
+ subprocess.run([sys.executable,'-X','utf8',str(root/'scripts/run_evidence_conformance.py')],check=True)
+ print('PASS synthetic-only RunEvidence v0.2 documentary binding candidate')
+
+if sys.argv[1:]==['--technical-only']:
+ validate_technical()
+ raise SystemExit(0)
+require(not sys.argv[1:],'Unexpected validation arguments')
 class Page(HTMLParser):
  def __init__(self):
   super().__init__();self.canonical=[];self.links=[];self.robots=[];self.desc=[];self.h1=0;self.title='';self.in_title=False;self.ids=set();self.css=[]

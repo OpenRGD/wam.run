@@ -1,0 +1,8 @@
+{
+  "owner": "OpenRGD/worldactionmodels.org",
+  "source_commit": "0381bdae8f2f0e0b0ec0b6c69a7c86cd74f0ec05",
+  "source_path": "contracts/transfer_budget.py",
+  "git_blob": "bb3aff94cda457bf23897defd94a13c4303536d7",
+  "profile": "wam-transfer-budget-v1-candidate",
+  "status": "synthetic_candidate_only"
+}

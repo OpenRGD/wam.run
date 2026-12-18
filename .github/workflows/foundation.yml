@@ -20,3 +20,37 @@ jobs:
       - name: Static preview browser acceptance
         if: github.event_name == 'pull_request'
         run: node scripts/visual-qa.mjs
+
+      - name: Offline ModelRef and RunEvidence conformance
+        run: python3 -X utf8 scripts/validate.py --technical-only
+
+      - name: Synthetic documentary trust boundary (local Ed25519)
+        run: |
+          openssl version
+          python3 -X utf8 scripts/documentary_trust_conformance.py
+      - name: Synthetic actual owner export integration
+        run: python3 -X utf8 scripts/actual_export_conformance.py
+      - name: Coordinated transfer budget consumer gate
+        run: python3 -X utf8 scripts/resource_admission_conformance.py
+      - name: Offline synthetic mock adapter conformance
+        run: python3 -X utf8 scripts/offline_adapter_conformance.py
+      - name: Bounded local evidence attachment package conformance
+        run: python3 -X utf8 scripts/attachment_package_conformance.py
+      - name: Synthetic read-only research node console projection
+        run: |
+          set -euo pipefail
+          # Refuse a renamed or changed collection case until reviewed again.
+          test "$(git hash-object scripts/research_node_console_conformance.mjs)" = d51ba976f2012f7a2eb57b96c922a4c677c54ef2
+          node --test --test-skip-pattern='^host collection requires explicit hosted CI scope and independently selected source pins$' scripts/research_node_console_conformance.mjs
+      - name: Bounded disposable CI-host capability observation
+        # Held for separate authorization. Neither ordinary event runs this step.
+        if: ${{ false }}
+        timeout-minutes: 1
+        env:
+          WAM_NODE_CAPABILITY_LAB: "002A-read-only"
+        run: |
+          export WAM_CAPABILITY_SOURCE_COMMIT="$(git rev-parse HEAD)"
+          export WAM_CAPABILITY_SOURCE_BLOB="$(git rev-parse HEAD:lab/research-node-console/host-capability.mjs)"
+          test "$(git hash-object lab/research-node-console/host-capability.mjs)" = "$WAM_CAPABILITY_SOURCE_BLOB"
+          git diff --quiet HEAD -- lab/research-node-console scripts/observe_research_host.mjs
+          timeout --signal=KILL 15s node --max-old-space-size=64 scripts/observe_research_host.mjs

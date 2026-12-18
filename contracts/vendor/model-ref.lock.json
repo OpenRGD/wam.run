@@ -3,6 +3,47 @@
   "source_path": "contracts/model-ref.schema.json",
   "version": "0.1.0-draft",
   "sha256": "ff3331def3ce595cdcb5772e0a3034df5ae4f3022ef307480522f73de348063d",
-  "provenance": "local WAM-001A.2 split baseline; no upstream git commit or released contract yet",
-  "update_policy": "manual review and explicit repin; never auto-fetch"
+  "source_commit": "c4be8c6201a38928bc9d27b2dd6778d4dcae061a",
+  "profile": "wam-registry-snapshot-v1",
+  "status": "candidate_not_released",
+  "provenance": "Explicit pin to immutable owner candidate commit; not normative approval or production release",
+  "update_policy": "manual owner and consumer review; never auto-fetch",
+  "files": [
+    {
+      "name": "model-ref.schema.json",
+      "source_path": "contracts/model-ref.schema.json",
+      "sha256": "ff3331def3ce595cdcb5772e0a3034df5ae4f3022ef307480522f73de348063d",
+      "git_blob": "bbff5ff4e867849db48e0584cb7b3981dcae87df"
+    },
+    {
+      "name": "REGISTRY-SNAPSHOT-v1.md",
+      "source_path": "contracts/REGISTRY-SNAPSHOT-v1.md",
+      "sha256": "78b6e464d35873a0e5f838d4823ea74c7e2cb2901ed87c36c6c9c7d19b311ca7",
+      "git_blob": "fbedd8eca62975fb22eb4183369800e3a2d54b66"
+    },
+    {
+      "name": "registry-snapshot.schema.json",
+      "source_path": "contracts/registry-snapshot.schema.json",
+      "sha256": "903a24b54932bc0871f79880211237ed07a24cf0f159f239c4c092e8fb4e6e1c",
+      "git_blob": "8b2110006d4dd3a4e3f041ef15484ca7ccff8220"
+    },
+    {
+      "name": "model_ref_resolver.py",
+      "source_path": "contracts/model_ref_resolver.py",
+      "sha256": "5fb8a24f86a247c724825e05a5b2e2a8da786176953af236ff58b1407f8cc402",
+      "git_blob": "9ef50417ed48ac67a09a8c16a66b5df3959a912f"
+    },
+    {
+      "name": "model_ref_conformance.py",
+      "source_path": "contracts/model_ref_conformance.py",
+      "sha256": "e020f8411cc1b5c8242da6dcad144404f9a947579b642fff42ff7e961fa5a28c",
+      "git_blob": "9301600882fa38fba1cc90f23cb22ba74d8b72d1"
+    },
+    {
+      "name": "snapshot-fixture.json",
+      "source_path": "contracts/snapshot-fixture.json",
+      "sha256": "755778922ac0d5bd68a4105f4cf3aa9f1a8227c49b7724f3634abfc2605bbcf5",
+      "git_blob": "6663f917a71abe28737949b1c99bd3f7e8df74f5"
+    }
+  ]
 }

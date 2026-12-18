@@ -1,0 +1,38 @@
+{
+  "fixture": "WAM-EXEC-001A",
+  "record_class": "synthetic-fixture",
+  "mode": "offline",
+  "input_count": 4,
+  "value_min": -16,
+  "value_max": 16,
+  "seed_min": 0,
+  "seed_max": 65535,
+  "modulus": 257,
+  "cases": {
+    "complete": {
+      "outcome": "completed",
+      "steps": 4,
+      "detail": null
+    },
+    "fail": {
+      "outcome": "failed",
+      "steps": 0,
+      "detail": "Scripted fixture failure; no real inference"
+    },
+    "timeout": {
+      "outcome": "timeout",
+      "steps": 1,
+      "detail": "Scripted fixture timeout; no measured deadline"
+    },
+    "abort": {
+      "outcome": "aborted",
+      "steps": 2,
+      "detail": "Scripted fixture abort; no real inference"
+    },
+    "unknown": {
+      "outcome": "unknown",
+      "steps": null,
+      "detail": "Scripted fixture unknown; no observed progress"
+    }
+  }
+}
