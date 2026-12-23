@@ -211,3 +211,14 @@ if key=='run':
  require('no public runtime' in (dist/'safety/index.html').read_text().lower(),'Safety availability boundary')
 
 print(f'PASS {host}: {len(seen)} owned pages, {len(indexable) if indexing else 0} indexable, exact sitemap, security policy, valid links, role boundaries.')
+
+# Scoped ecosystem context: one existing admitted page, existing footer, no route promotion.
+ecosystem_target = '/reproducibility/'
+ecosystem_destinations = ["https://openrgd.org/ecosystem","https://italiarobotica.it/ecosistema-openrgd","https://simtoreal.org/","https://italiarobotica.it/lab"]
+for f in files:
+ raw = f.read_text(); parsed = Page(); parsed.feed(raw); path = route(f)
+ require(('openrgd-ecosystem' in parsed.ids)==(path==ecosystem_target),'Unexpected ecosystem section scope')
+ require((ecosystem_target+'#openrgd-ecosystem' in parsed.links)==(path in indexable),'Ecosystem footer scope')
+ if path==ecosystem_target:
+  require(set(ecosystem_destinations)<=set(parsed.links),'Missing contextual ecosystem references')
+print('PASS ecosystem context: retained route inventory, contextual resources and footer link')
